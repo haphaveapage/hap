@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HAP | Have A Page</title>
+<meta name="description" content="HAP is a web and app development brand for anyone. Four people designing and building websites, apps and business systems.">
+<meta name="theme-color" content="#F1ECDF">
+<meta property="og:title" content="HAP | Have A Page">
+<meta property="og:description" content="Websites and apps, built for anyone.">
+<meta property="og:image" content="assets/banner.png">
+<link rel="icon" href="assets/hap-icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#services">Skip to content</a>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="HAP, back to top">
+    <svg class="mark" viewBox="0 0 654 260" aria-hidden="true"></svg>
+  </a>
+  <nav aria-label="Main">
+    <a href="#services">Services</a>
+    <a href="#work">Work</a>
+    <a href="#team">Team</a>
+  </nav>
+  <a class="btn" href="#contact">Start a project</a>
+</header>
+
+<main id="top">
+
+<!-- 1. The page that peels -->
+<section class="hero" id="hero" data-nav="ink">
+  <div class="stage">
+    <div class="under">
+      <p class="say" id="say">Everyone has something worth a page. A shop, a gym, a bakery, a wild idea at 2 a.m. You bring it. We build it.</p>
+    </div>
+    <div class="cover" id="cover">
+      <svg class="mark big" viewBox="0 0 654 260" aria-hidden="true"></svg>
+      <h1><span class="ln">Websites and apps,</span> <span class="ln">built for anyone.</span></h1>
+    </div>
+    <canvas id="page" aria-hidden="true"></canvas>
+    <div class="herofoot" id="herofoot">
+      <a class="btn" href="#contact">Start a project</a>
+      <a class="link" href="#work">See our work</a>
+    </div>
+    <button class="corner" id="corner" aria-label="Turn the page"></button>
+  </div>
+</section>
+
+<!-- 2. One sheet, three products -->
+<section class="services" id="services" data-nav="ink">
+  <div class="stage">
+    <div class="copy">
+      <h2>One blank page. We turn it into what you need.</h2>
+      <ol class="kinds">
+        <li class="on"><h3>Websites</h3><p>Fast, good looking and easy to find. The front door for your business.</p></li>
+        <li><h3>Apps</h3><p>From the first sketch to something people keep on their home screen.</p></li>
+        <li><h3>Business systems</h3><p>Customers, payments, bills and reminders, handled in one place.</p></li>
+      </ol>
+    </div>
+    <div class="scene" aria-hidden="true">
+      <div class="shadow"></div>
+      <div class="sheet" id="sheet">
+        <div class="face site on">
+          <div class="bar"><i></i><i></i><i></i><b>yourshop.in</b></div>
+          <div class="sitebody">
+            <strong>Fresh flowers, every morning.</strong>
+            <span class="pill">Order now</span>
+            <svg viewBox="0 0 200 200" class="flower"><g id="petals"></g><circle cx="100" cy="100" r="24" fill="#1C1C1E"/></svg>
+          </div>
+        </div>
+        <div class="face app">
+          <div class="notch"></div>
+          <strong>Good evening</strong>
+          <div class="hero-card"><span>Today’s class</span><b>6:30 pm</b></div>
+          <div class="row"><i></i><span>Book a slot</span></div>
+          <div class="row"><i></i><span>My progress</span></div>
+          <div class="row"><i></i><span>Messages</span></div>
+          <div class="tab"><i></i><i></i><i></i></div>
+        </div>
+        <div class="face bill">
+          <strong>Bill</strong><small>Sample</small>
+          <dl><dt>Membership, 3 months</dt><dd>₹3,000</dd><dt>Personal training</dt><dd>₹1,500</dd><dt>Discount</dt><dd>−₹500</dd></dl>
+          <div class="total"><span>Total</span><b>₹4,000</b></div>
+          <div class="stamp">Paid</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Work -->
+<section class="work" id="work" aria-label="Our work">
+  <article class="project bite" data-nav="cream">
+    <div class="in">
+      <div class="words">
+        <h2>NammaBite</h2>
+        <p class="lead">Good food shouldn’t go to waste at closing time. NammaBite helps people in Tiruchirappalli find surplus food from local restaurants, bakeries and cafés at 10% or more off retail, then collect it at the shop counter. The pilot is launching now.</p>
+        <ul class="gains">
+          <li><b>Customers</b> reserve a deal or a Surprise Bag, pay online and collect with a 6-digit pickup code.</li>
+          <li><b>Food businesses</b> recover value from unsold food and reach nearby customers.</li>
+          <li><b>Every listing</b> shows dietary tags, allergens, a consume-by time and a pickup window.</li>
+        </ul>
+        <a class="btn" href="https://nammabite.vercel.app/" target="_blank" rel="noopener">Visit NammaBite</a>
+      </div>
+      <div class="shots" data-tilt>
+        <img class="desk" src="assets/nammabite.webp" width="1440" height="900" loading="lazy" alt="NammaBite website: Good Food. Better Prices. Less Waste.">
+        <img class="phone" src="assets/nammabite-m.webp" width="780" height="1688" loading="lazy" alt="NammaBite on a phone">
+      </div>
+    </div>
+  </article>
+  <article class="project fit" data-nav="cream">
+    <div class="in">
+      <div class="words">
+        <h2>MC Fit</h2>
+        <p class="lead">A gym runs on people, not paperwork. We built MC Fit Fitness Centre one system for its customers and its billing, with separate logins for the owner and the trainers.</p>
+        <ul class="gains two">
+          <li><b>Track members</b></li><li><b>Manage payments</b></li><li><b>Get reports</b></li><li><b>Send reminders</b></li>
+        </ul>
+        <a class="btn" href="https://mc-fit-trichy.vercel.app/" target="_blank" rel="noopener">Visit MC Fit</a>
+      </div>
+      <div class="shots" data-tilt>
+        <img class="desk" src="assets/mcfit.webp" width="1440" height="900" loading="lazy" alt="MC Fit Trichy gym management login screen">
+        <img class="phone" src="assets/mcfit-m.webp" width="780" height="1688" loading="lazy" alt="MC Fit on a phone">
+      </div>
+    </div>
+  </article>
+</section>
+
+<!-- 4. Numbers -->
+<section class="numbers" id="numbers" data-nav="ink" aria-label="HAP so far">
+  <p class="slide" data-from="-14">Four people.</p>
+  <p class="slide" data-from="16">Two products built.</p>
+  <p class="slide money" data-from="-10"><span class="roll" id="roll" aria-label="₹15K">₹15K</span> earned.</p>
+  <p class="slide" data-from="12">Still on page one.</p>
+</section>
+
+<!-- 5. Team -->
+<section class="team" id="team" data-nav="ink">
+  <h2>The four people behind the page</h2>
+  <ul class="deck" id="deck">
+    <li class="card c1"><span class="ini" aria-hidden="true">V</span><h3>Viraj R</h3><p>CEO</p></li>
+    <li class="card c2"><span class="ini" aria-hidden="true">T</span><h3>Tahir Azeem R</h3><p>CTO</p></li>
+    <li class="card c3"><span class="ini" aria-hidden="true">H</span><h3>Husmatth A.N</h3><p>CRO</p></li>
+    <li class="card c4"><span class="ini" aria-hidden="true">M</span><h3>Mohammad Umar S</h3><p>COO</p></li>
+  </ul>
+</section>
+
+<!-- 6. Contact -->
+<section class="contact" id="contact" data-nav="cream">
+  <div class="in">
+    <div>
+      <h2>Your page is blank. Let’s fill it.</h2>
+      <p class="direct"><a href="mailto:virajrbnv1@gmail.com">virajrbnv1@gmail.com</a><a href="tel:+919345298433">+91 93452 98433</a></p>
+    </div>
+    <form id="brief" novalidate>
+      <fieldset>
+        <legend>What do you need?</legend>
+        <label><input type="radio" name="kind" value="a website" checked><span>Website</span></label>
+        <label><input type="radio" name="kind" value="an app"><span>App</span></label>
+        <label><input type="radio" name="kind" value="a business system"><span>Business system</span></label>
+        <label><input type="radio" name="kind" value="something new"><span>Something else</span></label>
+      </fieldset>
+      <label class="f" for="who">Your name<input id="who" name="who" autocomplete="name"></label>
+      <label class="f" for="idea">Your idea<textarea id="idea" name="idea" rows="3"></textarea></label>
+      <button class="btn" type="submit" id="send">Send it to HAP</button>
+      <p class="note" id="note" role="status"></p>
+    </form>
+  </div>
+  <svg class="plane" id="plane" viewBox="0 0 200 120" aria-hidden="true"><path fill="#F1ECDF" d="M0 48 200 0 78 78z"/><path fill="#c9c2b0" d="M78 78 200 0 84 116z"/><path fill="#FF6A4D" d="M78 78 200 0 116 96z"/></svg>
+</section>
+</main>
+
+<footer id="foot" data-nav="cream">
+  <svg class="mark huge" viewBox="0 0 654 260" role="img" aria-label="HAP"></svg>
+  <div class="fine"><p>Have A Page</p><nav aria-label="Footer"><a href="#services">Services</a><a href="#work">Work</a><a href="#team">Team</a><a href="#contact">Contact</a></nav><p>© <span id="yr">2026</span> HAP</p></div>
+</footer>
+<script src="main.js"></script>
+</body>
+</html>
