@@ -15,69 +15,88 @@ bits.forEach(b => b.addEventListener('click', e => {
   const k = $(`#brief input[value="${b.dataset.kind}"]`); if (k) k.checked = true;
 }));
 
-/* ---------- founders: every dot of the portrait is a small sprung weight ---------- */
-const FACES = window.HAP_FACES;
-if (FACES) $$('.card').forEach((card, n) => {
-  const img = $('.face-dots', card), grid = FACES.d[img.dataset.face], cv = document.createElement('canvas'), g = cv.getContext('2d', { willReadFrequently: true });
-  if (!grid || !g) return;
-  cv.className = 'dots'; cv.setAttribute('aria-hidden', 'true'); img.after(cv);
-  const at = [...grid].map((c, i) => [i, parseInt(c, 36)]).filter(d => d[1]), N = at.length;
-  const hx = new Float32Array(N), hy = new Float32Array(N), rad = new Float32Array(N), x = new Float32Array(N), y = new Float32Array(N), vx = new Float32Array(N), vy = new Float32Array(N), wait = new Float32Array(N);
-  let pic, dpr = 1, W = 0, H = 0, step = 0, shown = calm, born = 0, run = 0, prev = 0, px = 0, py = 0, near = false, wave = 0, wx = 0, wy = 0;
-  /* plain pixels: smooth even on phones and laptops without a graphics card */
-  function draw(now) {
-    const D = pic.data, w = pic.width, h = pic.height; D.fill(0);
-    for (let i = 0; i < N; i++) {
-      const k = calm ? 1 : Math.min(1, Math.max(0, (now - born - wait[i]) / 380)); if (!k) continue;
-      const r = rad[i] * k * dpr, cx = x[i] * dpr, cy = y[i] * dpr;
-      const x1 = Math.max(0, Math.floor(cx - r - 1)), x2 = Math.min(w - 1, Math.ceil(cx + r)), y1 = Math.max(0, Math.floor(cy - r - 1)), y2 = Math.min(h - 1, Math.ceil(cy + r));
-      for (let v = y1; v <= y2; v++) for (let u = x1; u <= x2; u++) {
-        const dx = u + .5 - cx, dy = v + .5 - cy, al = r + .5 - Math.sqrt(dx * dx + dy * dy);
-        if (al > 0) { const o = (v * w + u) * 4; D[o] = D[o + 1] = D[o + 2] = 255; D[o + 3] = Math.min(255, D[o + 3] + al * 255); }
-      }
-    }
-    g.putImageData(pic, 0, 0);
+/* ---------- founders: each photo is a sheet of small paper squares ----------
+   Brush across and squares turn over the way you moved; their backs spell the
+   person's initial. Click or tap and the whole sheet turns over in a wave. */
+if (!calm) $$('.card').forEach((card, n) => {
+  const img = $('.photo', card), cv = document.createElement('canvas'), g = cv.getContext('2d'); if (!g) return;
+  cv.className = 'tiles'; cv.setAttribute('aria-hidden', 'true');
+  const COLS = 12, ROWS = 17, tiles = [], front = document.createElement('canvas'), back = document.createElement('canvas');
+  let W = 0, H = 0, run = 0, prev = 0, side = 1, last = null, down = null, ready = false;
+  for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) tiles.push({ c, r, a: Math.PI, v: 0, to: Math.PI, phi: .8, at: 0, home: 0 });
+  function paint() {
+    const d = Math.min(devicePixelRatio || 1, 2), w = Math.round(card.clientWidth * d), h = Math.round(card.clientHeight * d);
+    if (!w || (w === W && h === H)) return;
+    W = w; H = h;
+    for (const k of [cv, front, back]) { k.width = W; k.height = H; }
+    const s = Math.max(W / img.naturalWidth, H / img.naturalHeight), iw = img.naturalWidth * s, ih = img.naturalHeight * s;
+    const f = front.getContext('2d'); f.imageSmoothingQuality = 'high'; f.drawImage(img, (W - iw) / 2, (H - ih) / 2, iw, ih);
+    const b = back.getContext('2d'); b.fillStyle = '#1C1C1E'; b.fillRect(0, 0, W, H);
+    b.fillStyle = n % 2 ? '#F1ECDF' : '#FF6A4D'; b.textAlign = 'center'; b.font = `800 expanded ${W * .98}px Archivo, Arial, sans-serif`;
+    const t = $('h3', card).textContent[0], fit = Math.min(1, W * .9 / b.measureText(t).width); b.translate(W / 2, H * .66); b.scale(fit, 1.12); b.fillText(t, 0, 0);
+    for (const t of tiles) { t.x = Math.round(t.c * W / COLS); t.y = Math.round(t.r * H / ROWS); t.w = Math.round((t.c + 1) * W / COLS) - t.x; t.h = Math.round((t.r + 1) * H / ROWS) - t.y; }
+    draw();
   }
-  function size() {
-    if (card.clientWidth === W && card.clientHeight === H) return;
-    W = card.clientWidth; H = card.clientHeight; step = W / FACES.c;
-    dpr = Math.min(devicePixelRatio || 1, 2); const top = H - FACES.r * step;
-    cv.width = W * dpr; cv.height = H * dpr; pic = g.createImageData(cv.width, cv.height);
-    at.forEach(([i, v], j) => { x[j] = hx[j] = (i % FACES.c + .5) * step; y[j] = hy[j] = top + (Math.floor(i / FACES.c) + .5) * step; rad[j] = step * .52 * Math.sqrt(v / 35); vx[j] = vy[j] = 0; });
-    card.classList.add('dotted');
-    if (shown) draw(1e12);
+  function draw() {
+    g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W, H);
+    const moving = [];
+    for (const t of tiles) {
+      if (Math.abs(Math.sin(t.a)) > .01) { moving.push(t); continue; }
+      g.drawImage(Math.cos(t.a) > 0 ? front : back, t.x, t.y, t.w, t.h, t.x, t.y, t.w, t.h);
+    }
+    for (const t of moving) {
+      const c = Math.cos(t.a), k = Math.abs(c), lift = 1 + .22 * (1 - k), co = Math.cos(t.phi), si = Math.sin(t.phi), q = k - 1;
+      /* squash along phi only, so the square turns about the line across the stroke */
+      g.setTransform(lift * (1 + q * co * co), lift * q * co * si, lift * q * co * si, lift * (1 + q * si * si), t.x + t.w / 2, t.y + t.h / 2);
+      g.drawImage(c > 0 ? front : back, t.x, t.y, t.w, t.h, -t.w / 2, -t.h / 2, t.w, t.h);
+      g.fillStyle = Math.sin(t.a) > 0 ? `rgba(0,0,0,${(.5 * (1 - k)).toFixed(3)})` : `rgba(255,255,255,${(.3 * (1 - k)).toFixed(3)})`;
+      g.fillRect(-t.w / 2, -t.h / 2, t.w, t.h);
+    }
   }
   function loop(now) {
-    const dt = Math.min(.032, (now - prev) / 1000) / 2; prev = now;
-    const R = W * .26, ring = wave ? (now - wave) / 1000 * W * 1.5 : -1; let busy = near || now - born < 2200;
-    if (ring > W * 1.9) wave = 0; else if (wave) busy = true;
-    for (let s = 0; s < 2; s++) for (let i = 0; i < N; i++) {
-      if (now - born < wait[i]) continue;
-      let ax = (hx[i] - x[i]) * 130 - vx[i] * 11, ay = (hy[i] - y[i]) * 130 - vy[i] * 11;
-      if (near) { const dx = x[i] - px, dy = y[i] - py, q = dx * dx + dy * dy; if (q < R * R) { const l = Math.sqrt(q) || 1, f = (1 - l / R) * W * 2.6 / l; ax += dx * f; ay += dy * f; } }
-      if (wave) { const dx = hx[i] - wx, dy = hy[i] - wy, l = Math.hypot(dx, dy) || 1, e = 1 - Math.abs(l - ring) / (W * .09); if (e > 0) { ax += dx / l * e * W * 22; ay += dy / l * e * W * 22; } }
-      vx[i] += ax * dt; vy[i] += ay * dt; x[i] += vx[i] * dt; y[i] += vy[i] * dt;
-      if (!busy && Math.abs(vx[i]) + Math.abs(vy[i]) + Math.abs(hx[i] - x[i]) + Math.abs(hy[i] - y[i]) > .6) busy = true;
+    const dt = Math.min(.032, (now - prev) / 1000) / 2; prev = now; let busy = false;
+    for (const t of tiles) {
+      if (t.at) { if (now >= t.at) { t.to = t.next; t.at = 0; } busy = true; }
+      if (t.home) { if (now >= t.home) { t.to = side * Math.PI; t.home = 0; } busy = true; }
+      for (let i = 0; i < 2; i++) { t.v += ((t.to - t.a) * 85 - t.v * 11) * dt; t.a += t.v * dt; }
+      if (Math.abs(t.to - t.a) + Math.abs(t.v) * .1 < .008) { t.a = t.to; t.v = 0; } else busy = true;
     }
-    if (!busy) { x.set(hx); y.set(hy); vx.fill(0); vy.fill(0); }
-    draw(now); run = busy ? requestAnimationFrame(loop) : 0;
+    draw(); run = busy ? requestAnimationFrame(loop) : 0;
   }
-  const go = () => { if (!run && shown) { prev = performance.now(); run = requestAnimationFrame(loop); } };
-  size(); new ResizeObserver(size).observe(card);
-  if (calm) return;
-  /* the dots rain in and find their place */
-  new IntersectionObserver((e, o) => {
-    if (!e[e.length - 1].isIntersecting) return; o.disconnect();
-    shown = true; born = performance.now() + n * 170;
-    for (let i = 0; i < N; i++) { wait[i] = (1 - (hy[i] / H)) * 650 + Math.random() * 350; x[i] = hx[i] + (Math.random() - .5) * W * .9; y[i] = hy[i] - H * (.25 + Math.random() * .5); }
+  const go = () => { if (!run && ready) { prev = performance.now(); run = requestAnimationFrame(loop); } };
+  function turn(x, y) { /* the whole sheet, outwards from x, y (0 to 1) */
+    side = side ? 0 : 1; const now = performance.now();
+    for (const t of tiles) { const dx = (t.c + .5) / COLS - x, dy = ((t.r + .5) / ROWS - y) * 1.41, l = Math.hypot(dx, dy); t.home = 0; t.phi = Math.atan2(dy, dx); t.next = side * Math.PI; t.at = now + 1 + l * 620; }
     go();
-  }, { threshold: .35 }).observe(card);
-  /* they part around the pointer; a tap sends a ripple */
-  const point = e => { const r = card.getBoundingClientRect(); px = (e.clientX - r.left) * W / r.width; py = (e.clientY - r.top) * H / r.height; };
-  card.addEventListener('pointermove', e => { point(e); near = true; go(); });
-  for (const t of ['pointerleave', 'pointercancel']) card.addEventListener(t, () => near = false);
-  card.addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') near = false; });
-  card.addEventListener('click', e => { point(e); wx = px; wy = py; wave = performance.now(); go(); });
+  }
+  const spot = e => { const r = card.getBoundingClientRect(); return { x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height }; };
+  card.addEventListener('pointermove', e => {
+    const p = spot(e), q = last; last = p; if (!ready || !q || down) return;
+    const dx = p.x - q.x, dy = (p.y - q.y) * 1.41, l = Math.hypot(dx, dy); if (l < .004) return;
+    const steps = Math.ceil(l / .05), now = performance.now();
+    for (const t of tiles) {
+      if (t.at) continue;
+      const tx = (t.c + .5) / COLS, ty = (t.r + .5) / ROWS; let near = false;
+      for (let i = 1; i <= steps && !near; i++) near = Math.hypot(tx - (q.x + (p.x - q.x) * i / steps), (ty - (q.y + (p.y - q.y) * i / steps)) * 1.41) < .11;
+      if (!near) continue;
+      if (!t.home) { t.phi = Math.atan2(dy, dx); t.to = (side ? 0 : 1) * Math.PI; }
+      t.home = now + 520 + Math.random() * 260;
+    }
+    go();
+  });
+  card.addEventListener('pointerleave', () => last = null);
+  card.addEventListener('pointerdown', e => down = { x: e.clientX, y: e.clientY, far: 0 });
+  addEventListener('pointermove', e => { if (down) down.far = Math.max(down.far, Math.hypot(e.clientX - down.x, e.clientY - down.y)); }, { passive: true });
+  let far = 0;
+  for (const t of ['pointerup', 'pointercancel']) addEventListener(t, () => { if (down) { far = down.far; down = null; last = null; } });
+  card.addEventListener('click', e => { if (far > 6 || !ready) return; const p = spot(e); turn(p.x, p.y); });
+
+  const start = () => document.fonts.ready.then(() => {
+    img.after(cv); paint(); ready = true; card.classList.add('tiled'); new ResizeObserver(paint).observe(card);
+    /* dealt face down, then turned over one after another */
+    new IntersectionObserver((e, o) => { if (e[e.length - 1].isIntersecting) { o.disconnect(); setTimeout(() => side && turn(0, 1), 700 + n * 220); } }, { threshold: .4 }).observe(card);
+  });
+  if (img.complete && img.naturalWidth) start(); else img.addEventListener('load', start, { once: true });
 });
 
 if (!calm) {

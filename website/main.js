@@ -151,10 +151,10 @@ $('#amazeOpen').addEventListener('click', () => feats.showModal());
 $('#amazeClose').addEventListener('click', () => feats.close());
 feats.addEventListener('click', e => { if (e.target !== feats) return; const r = feats.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) feats.close(); });
 
-/* ---------- ₹15K counter ---------- */
+/* ---------- projects counter ---------- */
 const roll = $('#roll');
 roll.setAttribute('role', 'img');
-roll.innerHTML = [...'₹15K'].map(c => /\d/.test(c) ? `<span data-d="${c}">${Array.from({ length: 11 + +c }, (_, i) => `<b>${i % 10}</b>`).join('')}</span>` : `<span><b>${c}</b></span>`).join('');
+roll.innerHTML = [...'3'].map(c => /\d/.test(c) ? `<span data-d="${c}">${Array.from({ length: 11 + +c }, (_, i) => `<b>${i % 10}</b>`).join('')}</span>` : `<span><b>${c}</b></span>`).join('');
 const spin = on => $$('[data-d]', roll).forEach(s => s.style.transform = on ? `translateY(${-(10 + +s.dataset.d) * 1.08}em)` : '');
 if (calm) spin(true); else new IntersectionObserver(e => e[0].isIntersecting && spin(true), { threshold: .8 }).observe(roll);
 
