@@ -136,7 +136,7 @@ function setSheet(q, time) {
   const s = Math.min(scene.clientWidth / 610, scene.clientHeight / 600, 1.3);
   sheet.style.width = w + 'px'; sheet.style.height = h + 'px'; sheet.style.borderRadius = mix(a[2], b[2], e) + 'px';
   const bob = calm ? 0 : Math.sin(time / 1100) * 7;
-  sheet.style.transform = `translate(-50%,-50%) translateY(${bob - Math.sin(e * Math.PI) * 50}px) scale(${s}) rotateX(${7 - bob * .25}deg) rotateZ(${mix(-3, 3, (q % 2) / 2)}deg) rotateY(${(i + e) * 180 - 12}deg)`;
+  sheet.style.transform = `translate(-50%,-50%) translateY(${bob - Math.sin(e * Math.PI) * 50}px) scale(${s}) rotateX(calc(${7 - bob * .25}deg + var(--tip,0)*1deg)) rotateZ(${mix(-3, 3, (q % 2) / 2)}deg) rotateY(calc(${(i + e) * 180 - 12}deg + var(--spin,0)*1deg))`;
   shade.style.transform = `scaleX(${(w / 580 + .3) * (1 - Math.sin(e * Math.PI) * .5)})`;
   faces.forEach((f, j) => f.classList.toggle('on', j === idx));
   kinds.forEach((k, j) => k.classList.toggle('on', j === idx));
@@ -144,11 +144,6 @@ function setSheet(q, time) {
 
 /* ---------- work ---------- */
 const projects = $$('.project');
-if (!calm && matchMedia('(hover:hover)').matches) $$('.project').forEach(p => p.addEventListener('pointermove', e => {
-  const r = p.getBoundingClientRect();
-  p.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 2 - 1).toFixed(3));
-  p.style.setProperty('--my', ((e.clientY - r.top) / r.height * 2 - 1).toFixed(3));
-}));
 
 /* ---------- AmazeTrack feature sheet ---------- */
 const feats = $('#amazeAll');
@@ -212,7 +207,7 @@ function frame(now) {
   });
   /* numbers */
   slides.forEach(s => { const r = s.parentNode.getBoundingClientRect(); if (r.top < vh && r.bottom > 0) {
-    const y = r.top + s.offsetTop, k = clamp((vh - y) / (vh * .62)); s.style.transform = `translateX(${s.dataset.from * 2.4 * (1 - smooth(k))}vw)`; } });
+    const y = r.top + s.offsetTop, k = clamp((vh - y) / (vh * .62)); s.style.transform = `translateX(${s.dataset.from * 2.4 * (1 - smooth(k))}vw) skewX(var(--sk,0deg))`; } });
   /* team: dealt from one stack */
   if (seen(deck)) {
     const r = deck.getBoundingClientRect(), g = clamp((vh * .98 - r.top) / (vh * .62));
