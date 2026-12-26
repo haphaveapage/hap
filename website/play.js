@@ -16,22 +16,23 @@ bits.forEach(b => b.addEventListener('click', e => {
 }));
 
 /* ---------- founders: each photo is a sheet of small paper squares ----------
-   Brush across and squares turn over the way you moved; their backs spell the
-   person's initial. Click or tap and the whole sheet turns over in a wave. */
+   Black and white at rest. When the cursor comes in, the squares turn over in a
+   wave to true colour; when it leaves they turn back by themselves. */
 if (!calm) $$('.card').forEach((card, n) => {
   const img = $('.photo', card), cv = document.createElement('canvas'), g = cv.getContext('2d'); if (!g) return;
   cv.className = 'tiles'; cv.setAttribute('aria-hidden', 'true');
-  const COLS = 12, ROWS = 17, tiles = [], front = document.createElement('canvas'), back = document.createElement('canvas');
-  let W = 0, H = 0, run = 0, prev = 0, side = 1, last = null, down = null, ready = false;
-  for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) tiles.push({ c, r, a: Math.PI, v: 0, to: Math.PI, phi: .8, at: 0, home: 0 });
+  const COLS = 12, ROWS = 17, tiles = [], [letter, grey, colour] = [0, 1, 2].map(() => document.createElement('canvas'));
+  let W = 0, H = 0, run = 0, prev = 0, ready = false, timer = 0;
+  for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) tiles.push({ c, r, a: 0, v: 0, k: 0, from: 0, f: [letter, letter], want: letter, next: letter, at: 0, phi: .8 });
   function paint() {
     const d = Math.min(devicePixelRatio || 1, 2), w = Math.round(card.clientWidth * d), h = Math.round(card.clientHeight * d);
     if (!w || (w === W && h === H)) return;
     W = w; H = h;
-    for (const k of [cv, front, back]) { k.width = W; k.height = H; }
+    for (const k of [cv, letter, grey, colour]) { k.width = W; k.height = H; }
     const s = Math.max(W / img.naturalWidth, H / img.naturalHeight), iw = img.naturalWidth * s, ih = img.naturalHeight * s;
-    const f = front.getContext('2d'); f.imageSmoothingQuality = 'high'; f.drawImage(img, (W - iw) / 2, (H - ih) / 2, iw, ih);
-    const b = back.getContext('2d'); b.fillStyle = '#1C1C1E'; b.fillRect(0, 0, W, H);
+    for (const k of [colour, grey]) { const f = k.getContext('2d'); f.imageSmoothingQuality = 'high'; f.drawImage(img, (W - iw) / 2, (H - ih) / 2, iw, ih); }
+    const m = grey.getContext('2d'); m.globalCompositeOperation = 'saturation'; m.fillStyle = '#808080'; m.fillRect(0, 0, W, H);
+    const b = letter.getContext('2d'); b.fillStyle = '#1C1C1E'; b.fillRect(0, 0, W, H);
     b.fillStyle = n % 2 ? '#F1ECDF' : '#FF6A4D'; b.textAlign = 'center'; b.font = `800 expanded ${W * .98}px Archivo, Arial, sans-serif`;
     const t = $('h3', card).textContent[0], fit = Math.min(1, W * .9 / b.measureText(t).width); b.translate(W / 2, H * .66); b.scale(fit, 1.12); b.fillText(t, 0, 0);
     for (const t of tiles) { t.x = Math.round(t.c * W / COLS); t.y = Math.round(t.r * H / ROWS); t.w = Math.round((t.c + 1) * W / COLS) - t.x; t.h = Math.round((t.r + 1) * H / ROWS) - t.y; }
@@ -42,13 +43,13 @@ if (!calm) $$('.card').forEach((card, n) => {
     const moving = [];
     for (const t of tiles) {
       if (Math.abs(Math.sin(t.a)) > .01) { moving.push(t); continue; }
-      g.drawImage(Math.cos(t.a) > 0 ? front : back, t.x, t.y, t.w, t.h, t.x, t.y, t.w, t.h);
+      g.drawImage(t.f[Math.cos(t.a) > 0 ? 0 : 1], t.x, t.y, t.w, t.h, t.x, t.y, t.w, t.h);
     }
     for (const t of moving) {
       const c = Math.cos(t.a), k = Math.abs(c), lift = 1 + .22 * (1 - k), co = Math.cos(t.phi), si = Math.sin(t.phi), q = k - 1;
       /* squash along phi only, so the square turns about the line across the stroke */
       g.setTransform(lift * (1 + q * co * co), lift * q * co * si, lift * q * co * si, lift * (1 + q * si * si), t.x + t.w / 2, t.y + t.h / 2);
-      g.drawImage(c > 0 ? front : back, t.x, t.y, t.w, t.h, -t.w / 2, -t.h / 2, t.w, t.h);
+      g.drawImage(t.f[c > 0 ? 0 : 1], t.x, t.y, t.w, t.h, -t.w / 2, -t.h / 2, t.w, t.h);
       g.fillStyle = Math.sin(t.a) > 0 ? `rgba(0,0,0,${(.5 * (1 - k)).toFixed(3)})` : `rgba(255,255,255,${(.3 * (1 - k)).toFixed(3)})`;
       g.fillRect(-t.w / 2, -t.h / 2, t.w, t.h);
     }
@@ -56,45 +57,37 @@ if (!calm) $$('.card').forEach((card, n) => {
   function loop(now) {
     const dt = Math.min(.032, (now - prev) / 1000) / 2; prev = now; let busy = false;
     for (const t of tiles) {
-      if (t.at) { if (now >= t.at) { t.to = t.next; t.at = 0; } busy = true; }
-      if (t.home) { if (now >= t.home) { t.to = side * Math.PI; t.home = 0; } busy = true; }
-      for (let i = 0; i < 2; i++) { t.v += ((t.to - t.a) * 85 - t.v * 11) * dt; t.a += t.v * dt; }
-      if (Math.abs(t.to - t.a) + Math.abs(t.v) * .1 < .008) { t.a = t.to; t.v = 0; } else busy = true;
+      if (t.at && now >= t.at) { t.want = t.next; t.at = 0; }
+      if (t.f[t.k & 1] !== t.want) {
+        const flat = Math.abs(t.a - t.k * Math.PI) < .3;
+        if (flat) { t.f[(t.k + 1) & 1] = t.want; t.from = t.k++; }                       /* print the hidden side, turn over */
+        else if (t.f[t.from & 1] === t.want) [t.k, t.from] = [t.from, t.k];              /* changed its mind halfway */
+      }
+      const to = t.k * Math.PI;
+      for (let i = 0; i < 2; i++) { t.v += ((to - t.a) * 85 - t.v * 11) * dt; t.a += t.v * dt; }
+      if (Math.abs(to - t.a) + Math.abs(t.v) * .1 < .008) { t.a = to; t.v = 0; } else busy = true;
+      if (t.at || t.f[t.k & 1] !== t.want) busy = true;
     }
     draw(); run = busy ? requestAnimationFrame(loop) : 0;
   }
-  const go = () => { if (!run && ready) { prev = performance.now(); run = requestAnimationFrame(loop); } };
-  function turn(x, y) { /* the whole sheet, outwards from x, y (0 to 1) */
-    side = side ? 0 : 1; const now = performance.now();
-    for (const t of tiles) { const dx = (t.c + .5) / COLS - x, dy = ((t.r + .5) / ROWS - y) * 1.41, l = Math.hypot(dx, dy); t.home = 0; t.phi = Math.atan2(dy, dx); t.next = side * Math.PI; t.at = now + 1 + l * 620; }
-    go();
+  function turn(face, x, y) { /* the whole sheet, outwards from x, y (0 to 1) */
+    const now = performance.now();
+    for (const t of tiles) { const dx = (t.c + .5) / COLS - x, dy = ((t.r + .5) / ROWS - y) * 1.41; t.phi = Math.atan2(dy, dx); t.next = face; t.at = now + 1 + Math.hypot(dx, dy) * 520; }
+    if (!run && ready) { prev = now; run = requestAnimationFrame(loop); }
   }
-  const spot = e => { const r = card.getBoundingClientRect(); return { x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height }; };
-  card.addEventListener('pointermove', e => {
-    const p = spot(e), q = last; last = p; if (!ready || !q || down) return;
-    const dx = p.x - q.x, dy = (p.y - q.y) * 1.41, l = Math.hypot(dx, dy); if (l < .004) return;
-    const steps = Math.ceil(l / .05), now = performance.now();
-    for (const t of tiles) {
-      if (t.at) continue;
-      const tx = (t.c + .5) / COLS, ty = (t.r + .5) / ROWS; let near = false;
-      for (let i = 1; i <= steps && !near; i++) near = Math.hypot(tx - (q.x + (p.x - q.x) * i / steps), (ty - (q.y + (p.y - q.y) * i / steps)) * 1.41) < .11;
-      if (!near) continue;
-      if (!t.home) { t.phi = Math.atan2(dy, dx); t.to = (side ? 0 : 1) * Math.PI; }
-      t.home = now + 520 + Math.random() * 260;
-    }
-    go();
+  const spot = e => { const r = card.getBoundingClientRect(); return [clamp01((e.clientX - r.left) / r.width), clamp01((e.clientY - r.top) / r.height)]; };
+  const clamp01 = v => Math.max(0, Math.min(1, v));
+  let awake = false, inside = false;
+  card.addEventListener('pointerenter', e => { inside = true; clearTimeout(timer); if (awake) turn(colour, ...spot(e)); });
+  card.addEventListener('pointerleave', e => { /* a finger lifts at once, so a tap keeps its colour a little longer */
+    inside = false; clearTimeout(timer); const p = spot(e);
+    timer = setTimeout(() => awake && turn(grey, ...p), e.pointerType === 'mouse' ? 300 : 2400);
   });
-  card.addEventListener('pointerleave', () => last = null);
-  card.addEventListener('pointerdown', e => down = { x: e.clientX, y: e.clientY, far: 0 });
-  addEventListener('pointermove', e => { if (down) down.far = Math.max(down.far, Math.hypot(e.clientX - down.x, e.clientY - down.y)); }, { passive: true });
-  let far = 0;
-  for (const t of ['pointerup', 'pointercancel']) addEventListener(t, () => { if (down) { far = down.far; down = null; last = null; } });
-  card.addEventListener('click', e => { if (far > 6 || !ready) return; const p = spot(e); turn(p.x, p.y); });
 
   const start = () => document.fonts.ready.then(() => {
     img.after(cv); paint(); ready = true; card.classList.add('tiled'); new ResizeObserver(paint).observe(card);
     /* dealt face down, then turned over one after another */
-    new IntersectionObserver((e, o) => { if (e[e.length - 1].isIntersecting) { o.disconnect(); setTimeout(() => side && turn(0, 1), 700 + n * 220); } }, { threshold: .4 }).observe(card);
+    new IntersectionObserver((e, o) => { if (e[e.length - 1].isIntersecting) { o.disconnect(); setTimeout(() => { awake = true; turn(inside ? colour : grey, 0, 1); }, 700 + n * 220); } }, { threshold: .4 }).observe(card);
   });
   if (img.complete && img.naturalWidth) start(); else img.addEventListener('load', start, { once: true });
 });

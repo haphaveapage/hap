@@ -136,10 +136,10 @@ html:not(.js) #amazeOpen{display:none}
 .card:hover{--f:56px}
 .card{--bg:#0b0b0b;--fg:#fff}.c2,.c4{--flap:#fff}
 .photo,.tiles,.who{position:absolute;left:0;bottom:0;width:100%;pointer-events:none;clip-path:polygon(0 0,100% 0,100% calc(100% - var(--f)),calc(100% - var(--f)) 100%,0 100%)}
-.photo,.tiles{height:100%;object-fit:cover}.tiled .photo{opacity:0}
-.who{padding:clamp(50px,7vw,110px) clamp(14px,1.6vw,26px) clamp(12px,1.5vw,24px);background:linear-gradient(#0b0b0b00,#0b0b0bd9 70%)}
+.photo,.tiles{height:100%;object-fit:cover}.photo{filter:grayscale(1);transition:filter .5s}.card:hover .photo{filter:none}.tiled .photo{opacity:0}
+.who{padding:clamp(50px,7vw,110px) clamp(14px,1.6vw,26px) 58px;background:linear-gradient(#0b0b0b00,#0b0b0bd9 70%)}
 .card::after{z-index:1}
-.card h3{font-size:clamp(17px,1.7vw,27px)}.card p{font-weight:600;margin-top:4px}
+.card h3{font-size:clamp(17px,1.7vw,27px)}
 
 /* things you can hold */
 .js:not(.calm) :is(.card,.scene,.bit){touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
@@ -203,7 +203,7 @@ footer{position:relative;z-index:1;background:var(--ink);color:var(--cr);padding
   .fit::before{width:60vw;top:60%;}
   .phones{gap:14px;margin:0 calc(var(--g)*-1);padding:4px var(--g) 70px;margin-bottom:-46px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:0 var(--g);scrollbar-width:none}
   .phones img{width:min(54vw,250px);margin-left:0;--y:0px!important;scroll-snap-align:start}
-  .deck{grid-template-columns:1fr 1fr}.card{--f:30px}.card:hover{--f:38px}
+  .deck{grid-template-columns:1fr 1fr}.card{--f:30px}.who{padding-bottom:42px}.card:hover{--f:38px}
 }
 @media(max-height:640px) and (min-width:861px){.mark.big{width:44vw}.kinds p{display:none}}
 
