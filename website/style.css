@@ -99,7 +99,7 @@ h1 .ln{display:block;width:max-content;max-width:100%}
 .gains.two{grid-template-columns:1fr 1fr;font-size:19px;gap:14px 24px}
 .bite h2{font-size:clamp(46px,5.4vw,90px)}
 .bite{background:#176B45;color:#F8F9F2}.bite b{color:#D9F5A2}.bite .btn{--bg:#D9F5A2;--fg:#143326;--flap:#fff}
-.fit{background:#0b0b0b;color:#fff}.fit .btn{--bg:#FF7A00;--fg:#0b0b0b;--flap:#fff}
+.fit{background:#0b0b0b;color:#fff}
 .fit::before{content:'';position:absolute;right:-6vw;top:0;bottom:0;width:38vw;background:#FF7A00;transform:skewX(-28deg)}
 .fit .in{position:relative}
 .shots{position:relative;perspective:1400px;padding-bottom:9%}
