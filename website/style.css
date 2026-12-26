@@ -134,9 +134,11 @@ html:not(.js) #amazeOpen{display:none}
 .card{--f:54px;--bg:var(--ink);--fg:var(--cr);--flap:var(--cor);position:relative;aspect-ratio:184/260;padding:clamp(14px,1.6vw,26px);color:var(--fg);isolation:isolate;transition:--f .6s var(--ease)}
 .card::before{content:'';position:absolute;inset:0;z-index:-1;background:var(--bg);clip-path:polygon(0 0,100% 0,100% calc(100% - var(--f)),calc(100% - var(--f)) 100%,0 100%)}
 .card::after{content:'';position:absolute;right:0;bottom:0;width:var(--f);height:var(--f);background:var(--flap);clip-path:polygon(0 0,100% 0,0 100%)}
-.card:hover{--f:120px}
-.c2{--bg:var(--cor);--fg:var(--ink);--flap:var(--ink)}.c3{--bg:#fff;--fg:var(--ink)}.c4{--flap:#fff}
-.ini{position:absolute;left:clamp(8px,1vw,18px);bottom:0;font-weight:800;font-stretch:125%;font-size:clamp(120px,17vw,300px);line-height:.86;letter-spacing:-.05em}
+.card:hover{--f:84px}
+.card{--bg:#0b0b0b;--fg:#fff}.c2,.c4{--flap:#fff}
+.card h3,.card p{position:relative;z-index:1}
+.face-dots,.dots{position:absolute;left:0;bottom:0;width:100%;pointer-events:none;clip-path:polygon(0 0,100% 0,100% calc(100% - var(--f)),calc(100% - var(--f)) 100%,0 100%)}
+.dots{height:100%}.face-dots{mix-blend-mode:lighten}.dotted .face-dots{opacity:0}
 .card h3{font-size:clamp(17px,1.7vw,27px)}.card p{font-weight:600;margin-top:4px}
 
 /* things you can hold */
@@ -144,6 +146,11 @@ html:not(.js) #amazeOpen{display:none}
 .js:not(.calm) :is(.card,.scene,.bit,.phones img).held{cursor:grabbing}
 @media(hover:hover){.js:not(.calm) .phones img{cursor:grab;user-select:none}}
 .air{position:fixed;inset:0;width:100%;height:100%;z-index:50;pointer-events:none}
+.js:not(.calm) .huge g{cursor:grab;touch-action:pan-y}.js:not(.calm) .huge g.held{cursor:grabbing}
+.fine>*,.fine nav a{transition:translate .8s var(--ease),opacity .5s}
+.fine nav a:nth-child(1){transition-delay:.35s}.fine nav a:nth-child(2){transition-delay:.42s}.fine nav a:nth-child(3){transition-delay:.49s}.fine nav a:nth-child(4){transition-delay:.56s}
+.fine>p:first-child{transition-delay:.28s}.fine>p:last-child{transition-delay:.63s}
+.down .fine>p,.down .fine nav a:not(:focus-visible){translate:0 24px;opacity:0;transition:none}
 
 /* 6 the pit */
 .pit{position:relative;min-height:100vh;min-height:100svh;background:#FFD25E;overflow:hidden;overflow:clip}
@@ -180,11 +187,12 @@ form .btn{--bg:var(--cor);--fg:var(--ink);--flap:var(--cr);justify-self:start}
 .note{min-height:1.6em}
 .plane{position:absolute;left:0;top:0;width:clamp(110px,15vw,230px);opacity:0;pointer-events:none}
 
-footer{background:var(--ink);color:var(--cr);padding:0 var(--g) 28px}
+footer{position:relative;z-index:1;background:var(--ink);color:var(--cr);padding:0 var(--g) 28px}
 .huge{width:100%;aspect-ratio:654/260}
 .fine{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between;align-items:center;padding-top:32px;font-weight:600}
 .fine nav{display:flex;flex-wrap:wrap;gap:4px 24px}.fine a{padding:10px 0;text-underline-offset:5px}
 
+@media(max-width:1080px){.card{aspect-ratio:184/290}}
 @media(max-width:860px){
   .nav nav{display:none}.nav .btn{margin-left:auto}
   .cover{padding-bottom:170px}
@@ -196,7 +204,7 @@ footer{background:var(--ink);color:var(--cr);padding:0 var(--g) 28px}
   .fit::before{width:60vw;top:60%;}
   .phones{gap:14px;margin:0 calc(var(--g)*-1);padding:4px var(--g) 70px;margin-bottom:-46px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:0 var(--g);scrollbar-width:none}
   .phones img{width:min(54vw,250px);margin-left:0;--y:0px!important;scroll-snap-align:start}
-  .deck{grid-template-columns:1fr 1fr}.ini{font-size:33vw}.card{--f:36px}.card:hover{--f:60px}
+  .deck{grid-template-columns:1fr 1fr}.card{--f:30px;aspect-ratio:184/292}.card:hover{--f:60px}
 }
 @media(max-height:640px) and (min-width:861px){.mark.big{width:44vw}.kinds p{display:none}}
 

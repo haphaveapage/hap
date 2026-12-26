@@ -20,7 +20,7 @@ const HA = 'M0 0h56v88h72V0h56v260h-56V132H56v128H0zM285 0h72L446 260h-62L365.52
 const P = 'M458 0h184v132H514v128H458zM514 44v44h72V44z';
 function mark(svg, t) {
   if (!svg.firstChild) svg.innerHTML =
-    `<path fill="currentColor" fill-rule="evenodd" d="${HA}"/><path class="u" fill="currentColor" d="M514 131h128L514 260z"/><path class="c"/><path fill="currentColor" fill-rule="evenodd" d="${P}"/>`;
+    `<g><path fill="currentColor" d="${HA.slice(0, HA.indexOf('M285'))}"/></g><g><path fill="currentColor" fill-rule="evenodd" d="${HA.slice(HA.indexOf('M285'))}"/></g><g><path class="u" fill="currentColor" d="M514 131h128L514 260z"/><path class="c"/><path fill="currentColor" fill-rule="evenodd" d="${P}"/></g>`;
   const k = Math.cos(clamp(t) * Math.PI), x = 578 + 64 * k, y = 196 + 64 * k;
   const c = $('.c', svg);
   c.setAttribute('d', `M642 132L${x} ${y}L514 260z`);

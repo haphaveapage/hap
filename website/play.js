@@ -15,6 +15,71 @@ bits.forEach(b => b.addEventListener('click', e => {
   const k = $(`#brief input[value="${b.dataset.kind}"]`); if (k) k.checked = true;
 }));
 
+/* ---------- founders: every dot of the portrait is a small sprung weight ---------- */
+const FACES = window.HAP_FACES;
+if (FACES) $$('.card').forEach((card, n) => {
+  const img = $('.face-dots', card), grid = FACES.d[img.dataset.face], cv = document.createElement('canvas'), g = cv.getContext('2d', { willReadFrequently: true });
+  if (!grid || !g) return;
+  cv.className = 'dots'; cv.setAttribute('aria-hidden', 'true'); img.after(cv);
+  const at = [...grid].map((c, i) => [i, parseInt(c, 36)]).filter(d => d[1]), N = at.length;
+  const hx = new Float32Array(N), hy = new Float32Array(N), rad = new Float32Array(N), x = new Float32Array(N), y = new Float32Array(N), vx = new Float32Array(N), vy = new Float32Array(N), wait = new Float32Array(N);
+  let pic, dpr = 1, W = 0, H = 0, step = 0, shown = calm, born = 0, run = 0, prev = 0, px = 0, py = 0, near = false, wave = 0, wx = 0, wy = 0;
+  /* plain pixels: smooth even on phones and laptops without a graphics card */
+  function draw(now) {
+    const D = pic.data, w = pic.width, h = pic.height; D.fill(0);
+    for (let i = 0; i < N; i++) {
+      const k = calm ? 1 : Math.min(1, Math.max(0, (now - born - wait[i]) / 380)); if (!k) continue;
+      const r = rad[i] * k * dpr, cx = x[i] * dpr, cy = y[i] * dpr;
+      const x1 = Math.max(0, Math.floor(cx - r - 1)), x2 = Math.min(w - 1, Math.ceil(cx + r)), y1 = Math.max(0, Math.floor(cy - r - 1)), y2 = Math.min(h - 1, Math.ceil(cy + r));
+      for (let v = y1; v <= y2; v++) for (let u = x1; u <= x2; u++) {
+        const dx = u + .5 - cx, dy = v + .5 - cy, al = r + .5 - Math.sqrt(dx * dx + dy * dy);
+        if (al > 0) { const o = (v * w + u) * 4; D[o] = D[o + 1] = D[o + 2] = 255; D[o + 3] = Math.min(255, D[o + 3] + al * 255); }
+      }
+    }
+    g.putImageData(pic, 0, 0);
+  }
+  function size() {
+    if (card.clientWidth === W && card.clientHeight === H) return;
+    W = card.clientWidth; H = card.clientHeight; step = W / FACES.c;
+    dpr = Math.min(devicePixelRatio || 1, 2); const top = H - FACES.r * step;
+    cv.width = W * dpr; cv.height = H * dpr; pic = g.createImageData(cv.width, cv.height);
+    at.forEach(([i, v], j) => { x[j] = hx[j] = (i % FACES.c + .5) * step; y[j] = hy[j] = top + (Math.floor(i / FACES.c) + .5) * step; rad[j] = step * .52 * Math.sqrt(v / 35); vx[j] = vy[j] = 0; });
+    card.classList.add('dotted');
+    if (shown) draw(1e12);
+  }
+  function loop(now) {
+    const dt = Math.min(.032, (now - prev) / 1000) / 2; prev = now;
+    const R = W * .26, ring = wave ? (now - wave) / 1000 * W * 1.5 : -1; let busy = near || now - born < 2200;
+    if (ring > W * 1.9) wave = 0; else if (wave) busy = true;
+    for (let s = 0; s < 2; s++) for (let i = 0; i < N; i++) {
+      if (now - born < wait[i]) continue;
+      let ax = (hx[i] - x[i]) * 130 - vx[i] * 11, ay = (hy[i] - y[i]) * 130 - vy[i] * 11;
+      if (near) { const dx = x[i] - px, dy = y[i] - py, q = dx * dx + dy * dy; if (q < R * R) { const l = Math.sqrt(q) || 1, f = (1 - l / R) * W * 2.6 / l; ax += dx * f; ay += dy * f; } }
+      if (wave) { const dx = hx[i] - wx, dy = hy[i] - wy, l = Math.hypot(dx, dy) || 1, e = 1 - Math.abs(l - ring) / (W * .09); if (e > 0) { ax += dx / l * e * W * 22; ay += dy / l * e * W * 22; } }
+      vx[i] += ax * dt; vy[i] += ay * dt; x[i] += vx[i] * dt; y[i] += vy[i] * dt;
+      if (!busy && Math.abs(vx[i]) + Math.abs(vy[i]) + Math.abs(hx[i] - x[i]) + Math.abs(hy[i] - y[i]) > .6) busy = true;
+    }
+    if (!busy) { x.set(hx); y.set(hy); vx.fill(0); vy.fill(0); }
+    draw(now); run = busy ? requestAnimationFrame(loop) : 0;
+  }
+  const go = () => { if (!run && shown) { prev = performance.now(); run = requestAnimationFrame(loop); } };
+  size(); new ResizeObserver(size).observe(card);
+  if (calm) return;
+  /* the dots rain in and find their place */
+  new IntersectionObserver((e, o) => {
+    if (!e[e.length - 1].isIntersecting) return; o.disconnect();
+    shown = true; born = performance.now() + n * 170;
+    for (let i = 0; i < N; i++) { wait[i] = (1 - (hy[i] / H)) * 650 + Math.random() * 350; x[i] = hx[i] + (Math.random() - .5) * W * .9; y[i] = hy[i] - H * (.25 + Math.random() * .5); }
+    go();
+  }, { threshold: .35 }).observe(card);
+  /* they part around the pointer; a tap sends a ripple */
+  const point = e => { const r = card.getBoundingClientRect(); px = (e.clientX - r.left) * W / r.width; py = (e.clientY - r.top) * H / r.height; };
+  card.addEventListener('pointermove', e => { point(e); near = true; go(); });
+  for (const t of ['pointerleave', 'pointercancel']) card.addEventListener(t, () => near = false);
+  card.addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') near = false; });
+  card.addEventListener('click', e => { point(e); wx = px; wy = py; wave = performance.now(); go(); });
+});
+
 if (!calm) {
 /* ---------- springs: one loop, asleep when nothing moves ---------- */
 const active = new Set(); let last = 0;
@@ -179,6 +244,26 @@ new IntersectionObserver((e, o) => {
   if (!e[0].isIntersecting) return; o.disconnect();
   const s = document.createElement('script'); s.src = 'assets/matter.min.js'; s.onload = openPit; document.head.append(s);
 }, { rootMargin: '1500px 0px' }).observe(pit);
+
+/* ---------- footer: H, A and P stand up like rubber; pull, poke or tap them ---------- */
+const huge = $('.huge'), foot = $('#foot');
+const letters = $$('g', huge).map((g, i) => {
+  g.insertAdjacentHTML('afterbegin', `<rect x="${[0, 190, 452][i]}" width="${[190, 262, 190][i]}" height="260" fill="transparent"/>`); /* the gaps count too */
+  const s = spring(150, 12, s => g.setAttribute('transform', `translate(0 260) skewX(${lim(s.x, 32).toFixed(2)}) scale(1 ${Math.max(.01, 1 + s.y).toFixed(4)}) translate(0 -260)`));
+  s.eps = .002; s.fresh = true; s.g = g;
+  grab(g, s, { grip: 420, gripC: 26, map: (x, y) => { const h = huge.clientHeight || 1; return [lim(-x / h * 45, 32), Math.max(-.7, Math.min(.45, -y / h))]; } });
+  g.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && !s.held && !e.buttons) { s.vy = lim(s.vy - 2.6, 4); s.vx += lim(e.movementX, 12) * -6; s.wake(); } });
+  g.addEventListener('click', e => { s.vy = -5; s.wake(); burst(e.clientX, e.clientY, 12); });
+  return s;
+});
+const lie = () => { foot.classList.add('down'); letters.forEach(s => { s.y = s.ty = -1; s.x = s.tx = s.vx = s.vy = 0; s.apply(s); }); };
+let risen = 0;
+lie();
+new IntersectionObserver(e => {
+  const r = e[e.length - 1].intersectionRatio;
+  if (r >= .3 && !risen) { risen = 1; foot.classList.remove('down'); letters.forEach((s, i) => setTimeout(() => { if (risen) s.to(0, 0); }, i * 130)); }
+  else if (!r && risen) { risen = 0; lie(); }
+}, { threshold: [0, .3] }).observe(huge);
 
 /* ---------- fast scrolling bends the headlines and rattles the pit ---------- */
 const numbers = $('#numbers'), bend = spring(110, 8, s => numbers.style.setProperty('--sk', s.x.toFixed(2) + 'deg'));
