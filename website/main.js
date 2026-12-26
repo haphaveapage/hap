@@ -150,6 +150,12 @@ if (!calm && matchMedia('(hover:hover)').matches) $$('.project').forEach(p => p.
   p.style.setProperty('--my', ((e.clientY - r.top) / r.height * 2 - 1).toFixed(3));
 }));
 
+/* ---------- AmazeTrack feature sheet ---------- */
+const feats = $('#amazeAll');
+$('#amazeOpen').addEventListener('click', () => feats.showModal());
+$('#amazeClose').addEventListener('click', () => feats.close());
+feats.addEventListener('click', e => { if (e.target !== feats) return; const r = feats.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) feats.close(); });
+
 /* ---------- ₹15K counter ---------- */
 const roll = $('#roll');
 roll.setAttribute('role', 'img');
