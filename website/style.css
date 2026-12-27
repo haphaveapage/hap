@@ -155,10 +155,22 @@ html:not(.js) #amazeOpen{display:none}
 /* 6 the AI question */
 .why{background:var(--ink);color:var(--cr)}
 .why .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6vw;align-items:start;padding:clamp(100px,17vh,190px) var(--g) clamp(80px,14vh,150px)}
-.why .btn{--bg:var(--cor);--fg:var(--ink);--flap:var(--cr);margin-top:34px}
+.why .btn{--bg:var(--cor);--fg:var(--ink);--flap:var(--cr)}
 .asks>div{border-top:2px solid #F1ECDF66;padding:22px 0 30px}
 .asks dt{font-weight:700;font-stretch:112%;font-size:clamp(21px,2vw,30px);line-height:1.15}
 .asks dd{margin-top:10px;max-width:46ch}
+.why .in{padding-bottom:clamp(60px,10vh,110px)}
+.versus{padding:0 var(--g) clamp(80px,14vh,150px)}
+.versus h2{max-width:15em;font-size:clamp(32px,4.4vw,68px)}
+.sides{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2vw,28px);margin-top:clamp(32px,6vh,64px)}
+.side{--f:44px;padding:clamp(24px,3vw,44px);border:2px solid #F1ECDF66}
+.side h3{font-size:clamp(24px,2.6vw,40px);margin-bottom:18px}
+.side li{padding:13px 0;border-top:2px solid #F1ECDF33;font-size:clamp(17px,1.4vw,21px);line-height:1.35}
+.us{position:relative;border-color:transparent;padding-bottom:64px;color:var(--ink);isolation:isolate;font-weight:600}
+.us::before{content:'';position:absolute;inset:-2px;z-index:-1;background:var(--cor);clip-path:polygon(0 0,100% 0,100% calc(100% - var(--f)),calc(100% - var(--f)) 100%,0 100%)}
+.us::after{content:'';position:absolute;right:-2px;bottom:-2px;width:var(--f);height:var(--f);background:var(--cr);clip-path:polygon(0 0,100% 0,0 100%)}
+.us li{border-color:#1C1C1E40}
+.go{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;margin-top:clamp(28px,5vh,48px)}
 
 /* 7 the pit */
 .pit{position:relative;min-height:100vh;min-height:100svh;background:#FFD25E;overflow:hidden;overflow:clip}
@@ -211,6 +223,7 @@ footer{position:relative;z-index:1;background:var(--ink);color:var(--cr);padding
   .fit::before{width:60vw;top:60%;}
   .phones{gap:14px;margin:0 calc(var(--g)*-1);padding:4px var(--g) 70px;margin-bottom:-46px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:0 var(--g);scrollbar-width:none}
   .phones img{width:min(54vw,250px);margin-left:0;--y:0px!important;scroll-snap-align:start}
+  .sides{grid-template-columns:minmax(0,1fr)}
   .deck{grid-template-columns:1fr 1fr}.card{--f:30px}.who{padding-bottom:42px}.card:hover{--f:38px}
 }
 @media(max-height:640px) and (min-width:861px){.mark.big{width:44vw}.kinds p{display:none}}
