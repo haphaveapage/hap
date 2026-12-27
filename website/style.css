@@ -152,7 +152,15 @@ html:not(.js) #amazeOpen{display:none}
 .fine>p:first-child{transition-delay:.28s}.fine>p:last-child{transition-delay:.63s}
 .down .fine>p,.down .fine nav a:not(:focus-visible){translate:0 24px;opacity:0;transition:none}
 
-/* 6 the pit */
+/* 6 the AI question */
+.why{background:var(--ink);color:var(--cr)}
+.why .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6vw;align-items:start;padding:clamp(100px,17vh,190px) var(--g) clamp(80px,14vh,150px)}
+.why .btn{--bg:var(--cor);--fg:var(--ink);--flap:var(--cr);margin-top:34px}
+.asks>div{border-top:2px solid #F1ECDF66;padding:22px 0 30px}
+.asks dt{font-weight:700;font-stretch:112%;font-size:clamp(21px,2vw,30px);line-height:1.15}
+.asks dd{margin-top:10px;max-width:46ch}
+
+/* 7 the pit */
 .pit{position:relative;min-height:100vh;min-height:100svh;background:#FFD25E;overflow:hidden;overflow:clip}
 .pithead{padding:clamp(90px,14vh,150px) var(--g) 32px}
 .pit h2{font-size:clamp(38px,6.4vw,104px)}
@@ -168,7 +176,7 @@ html:not(.js) #amazeOpen{display:none}
 .live .bit{position:absolute;left:0;top:0;pointer-events:auto;will-change:transform}
 .bit:focus-visible{outline-color:var(--ink);z-index:2}
 
-/* 7 contact */
+/* 8 contact */
 .contact{position:relative;background:var(--ink);color:var(--cr);overflow:hidden}
 .contact .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6vw;padding:clamp(100px,17vh,190px) var(--g) clamp(60px,10vh,120px)}
 .contact h2{font-size:clamp(42px,6.4vw,104px)}
@@ -198,7 +206,7 @@ footer{position:relative;z-index:1;background:var(--ink);color:var(--cr);padding
   .services .stage{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:6px;padding-top:84px;padding-bottom:12px}
   .services h2{font-size:clamp(27px,7.4vw,44px)}
   .kinds{margin-top:18px;gap:0}.kinds li{padding:8px 0}
-  .project .in,.contact .in{grid-template-columns:minmax(0,1fr);gap:36px}
+  .project .in,.why .in,.contact .in{grid-template-columns:minmax(0,1fr);gap:36px}
   .project .in{padding:96px var(--g) 56px}
   .fit::before{width:60vw;top:60%;}
   .phones{gap:14px;margin:0 calc(var(--g)*-1);padding:4px var(--g) 70px;margin-bottom:-46px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:0 var(--g);scrollbar-width:none}
