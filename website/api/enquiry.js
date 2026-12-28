@@ -3,7 +3,7 @@
      RESEND_API_KEY  required
      ENQUIRY_FROM    optional, once a domain is verified in Resend. Example: 'HAP <hello@yourdomain.com>'
    Without a verified domain, Resend only delivers to the address that owns the Resend account. */
-const TO = 'virajrbnv1@gmail.com';
+const TO = 'hap@haveapage.com';
 const KINDS = ['a website', 'an app', 'a business system', 'something new'];
 const LIMIT = 5, WINDOW = 10 * 60 * 1000;
 
