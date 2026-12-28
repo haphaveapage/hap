@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HAP LinkedIn ad, with the AI question</title>
+<style>
+@font-face{font-family:Archivo;src:url(../website/assets/archivo.woff2) format('woff2');font-weight:400 800;font-stretch:100% 125%}
+@font-face{font-family:Archivo;src:url(../website/assets/archivo-rupee.woff2) format('woff2');font-weight:400 800;font-stretch:100% 125%;unicode-range:U+20B9}
+:root{--ink:#1C1C1E;--cor:#FF6A4D;--cr:#F1ECDF}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#111;overflow:hidden;font-family:Archivo,Arial,sans-serif}
+#ad{position:absolute;left:0;top:0;width:1080px;height:1350px;overflow:hidden;transform-origin:0 0}
+.s,.flap,.shade{position:absolute;inset:0}
+.s{overflow:hidden;padding:84px 80px}
+h2{font-weight:800;font-stretch:112.5%;letter-spacing:-.028em;line-height:1.01;font-size:112px}
+p{font-size:42px;line-height:1.3;font-weight:500}
+.ln{display:block;overflow:hidden;padding-bottom:.14em;margin-bottom:-.14em;white-space:nowrap}.ln>span{display:block}
+/* 1 hook */
+#s1{background:var(--cr);color:var(--ink)}
+.win{position:absolute;left:80px;right:80px;top:560px;height:900px;background:#fff;border-radius:28px 28px 0 0;box-shadow:0 30px 80px #1c1c1e33}
+.bar{height:112px;background:var(--ink);border-radius:28px 28px 0 0;display:flex;align-items:center;gap:14px;padding:0 34px}
+.bar i{width:20px;height:20px;border-radius:50%;background:#55555a}.bar i:first-child{background:var(--cor)}
+.url{flex:1;margin-left:20px;height:66px;border-radius:33px;background:#343438;color:var(--cr);font-size:36px;font-weight:500;display:flex;align-items:center;padding:0 32px;white-space:pre}
+.caret{width:4px;height:38px;background:var(--cor);margin-left:4px}
+.empty{position:absolute;left:0;right:0;top:300px;text-align:center}
+.empty b{display:block;font-size:88px;font-weight:800;font-stretch:112%;letter-spacing:-.02em}
+.empty span{display:block;margin-top:18px;font-size:42px;color:#5c5c61}
+.load{position:absolute;left:0;top:112px;height:8px;width:100%;background:var(--cor);transform-origin:0 0}
+/* 2 logo */
+#s2{background:var(--ink);color:var(--cr);display:flex;flex-direction:column;justify-content:center}
+#s2 svg{width:920px;display:block;overflow:visible}
+#s2 h2{font-size:92px;margin-top:84px}
+/* 3 services */
+#s3{background:var(--cor);color:var(--ink)}
+.words{position:relative;height:250px;margin-top:6px}.words .ln{position:absolute;left:0;top:0}
+.words h2{font-size:122px}
+.sheet{position:absolute;left:50%;top:880px;background:#fff;overflow:hidden;box-shadow:0 50px 90px -20px #5a170888}
+.face{position:absolute;inset:0}
+.f1 .bar{height:76px;border-radius:0}.f1 .bar b{color:var(--cr);font-size:30px;font-weight:500;margin-left:16px}
+.f1 .in{position:absolute;inset:76px 0 0;background:#FFD9CF;padding:62px 54px}
+.f1 strong{display:block;font-size:74px;line-height:1.02;font-weight:800;font-stretch:112%;letter-spacing:-.02em;width:500px}
+.pill{display:inline-block;margin-top:38px;background:var(--ink);color:var(--cr);font-size:34px;font-weight:700;padding:22px 38px;border-radius:50px}
+.flower{position:absolute;right:-50px;bottom:-60px;width:460px}
+.f2{background:var(--ink);color:var(--cr);padding:84px 38px 0}
+.f2 strong{font-size:50px;font-weight:800;font-stretch:112%}
+.f2 .c{background:var(--cor);color:var(--ink);border-radius:28px;padding:30px;margin:30px 0 22px;font-size:30px;font-weight:600}.f2 .c b{display:block;font-size:72px;font-weight:800;line-height:1.1}
+.f2 .r{display:flex;align-items:center;gap:22px;font-size:32px;font-weight:600;background:#2e2e32;border-radius:22px;padding:22px;margin-top:14px}.f2 .r i{width:46px;height:46px;border-radius:14px;background:var(--cr)}
+.f3{padding:56px 54px}.f3 strong{font-size:76px;font-weight:800;font-stretch:118%;line-height:1}
+.f3 div{display:flex;justify-content:space-between;font-size:35px;font-weight:500;padding:25px 0;border-bottom:3px solid #1c1c1e22}.f3 div:first-of-type{margin-top:28px}
+.f3 .t{border:0;font-size:56px;font-weight:800}
+.stamp{position:absolute;right:54px;bottom:44px;border:8px solid var(--cor);color:#d63f21;font-size:62px;font-weight:800;font-stretch:120%;padding:6px 30px}
+/* the AI question */
+#a1{background:var(--cr);color:var(--ink)}
+.ask{position:absolute;left:80px;right:80px;top:372px;height:124px;border-radius:62px;background:var(--ink);color:var(--cr);display:flex;align-items:center;padding:0 50px;font-size:42px;font-weight:500;white-space:pre}
+.msg{position:absolute;left:80px;right:80px;height:226px;border-radius:30px;padding:0 48px;display:flex;justify-content:space-between;align-items:center;font-size:44px;font-weight:600;box-shadow:0 30px 60px -20px #1c1c1e44}
+.msg b{font-size:72px;font-weight:800;font-stretch:112%;letter-spacing:-.02em}
+.ok{top:556px;background:#fff}.bad{top:812px;background:var(--cor)}
+.who{position:absolute;left:80px;top:1112px}
+#a2{background:var(--ink);color:var(--cr)}
+#a2 h2{font-size:106px}
+#a2 ul{list-style:none;position:absolute;left:80px;right:80px;top:430px}
+#a2 li{height:200px;border-top:4px solid #F1ECDF40;display:flex;align-items:center;gap:40px;font-size:63px;font-weight:800;font-stretch:112%;letter-spacing:-.02em;line-height:1.1}
+#a2 li svg{width:84px;flex:none}
+/* 4-6 work */
+.w h2{font-size:142px}.w p{margin-top:26px;max-width:900px}
+#s4{background:#176B45;color:#F8F9F2}
+#s5{background:#0b0b0b;color:#fff}
+#s5::before{content:'';position:absolute;right:-190px;top:-20px;bottom:-20px;width:560px;background:#FF7A00;transform:skewX(-24deg)}
+#s5>*{position:relative}#s5 .shot{position:absolute}
+#s6{background:#6D28D9;color:#fff}#s6 h2{font-size:128px}
+.shot{position:absolute;display:block}
+.desk{left:80px;top:610px;width:1060px;border-radius:18px;box-shadow:0 50px 90px -20px #000a}
+.ph{border:12px solid #111;border-radius:52px;box-shadow:0 40px 80px -10px #000b}
+.crop{position:absolute;overflow:hidden}
+/* 7 cta */
+#s7{background:var(--ink);color:var(--cr)}
+#s7 h2{font-size:138px;margin-top:150px}
+.cta{position:absolute;left:80px;top:760px;background:var(--cor);color:var(--ink);font-size:58px;font-weight:800;font-stretch:110%;padding:42px 56px;clip-path:polygon(0 0,100% 0,100% calc(100% - 44px),calc(100% - 44px) 100%,0 100%)}
+.det{position:absolute;left:80px;top:985px;font-size:46px;line-height:1.45;font-weight:600}
+#s7 .mk{position:absolute;left:80px;bottom:84px;width:210px}
+.tag{position:absolute;left:326px;bottom:80px;font-size:38px;font-weight:500}
+.plane{position:absolute;width:300px;left:0;top:0}
+</style></head><body>
+<div id="ad">
+<section class="s" id="s7">
+  <h2><span class="ln"><span>Your page</span></span><span class="ln"><span>is blank.</span></span><span class="ln"><span>Let’s fill it.</span></span></h2>
+  <div class="cta">Message us to start</div>
+  <div class="det">virajrbnv1@gmail.com<br>+91 93452 98433</div>
+  <svg class="mk" viewBox="0 0 654 260"></svg><div class="tag">Websites, apps and<br>business systems</div>
+  <svg class="plane" viewBox="0 0 200 120"><path fill="#F1ECDF" d="M0 48 200 0 78 78z"/><path fill="#c9c2b0" d="M78 78 200 0 84 116z"/><path fill="#FF6A4D" d="M78 78 200 0 116 96z"/></svg>
+</section>
+<section class="s w" id="s6">
+  <h2><span class="ln"><span>AmazeTrack</span></span></h2>
+  <p>Run together, even from different cities. Runs, workouts and food in one app.</p>
+  <img class="shot ph" style="left:40px;top:640px;width:390px" src="../website/assets/amazetrack-tasks.webp">
+  <img class="shot ph" style="left:650px;top:640px;width:390px" src="../website/assets/amazetrack-food.webp">
+  <img class="shot ph" style="left:315px;top:510px;width:450px" src="../website/assets/amazetrack-home.webp">
+</section>
+<section class="s w" id="s5">
+  <h2><span class="ln"><span>MC Fit</span></span></h2>
+  <p style="max-width:640px">A gym’s members, payments, reports and reminders, in one system.</p>
+  <img class="shot desk" src="../website/assets/mcfit.webp">
+  <img class="shot ph" style="left:700px;top:560px;width:330px" src="../website/assets/mcfit-m.webp">
+</section>
+<section class="s w" id="s4">
+  <h2><span class="ln"><span>NammaBite</span></span></h2>
+  <p>Surplus food from local restaurants and bakeries, at 10% or more off.</p>
+  <img class="shot desk" src="../website/assets/nammabite.webp">
+  <img class="shot ph" style="left:700px;top:560px;width:330px" src="../website/assets/nammabite-m.webp">
+</section>
+<section class="s" id="a2">
+  <h2><span class="ln"><span>AI is the tool.</span></span><span class="ln"><span>We’re the team.</span></span></h2>
+  <ul><li><svg viewBox="0 0 84 84"><path fill="#FF6A4D" d="M0 0h84v58L58 84H0z"/><path fill="#F1ECDF" d="M58 58h26L58 84z"/><path fill="none" stroke="#1C1C1E" stroke-width="10" d="M18 40l16 16 30-34"/></svg><span class="ln"><span>We plan it.</span></span></li><li><svg viewBox="0 0 84 84"><path fill="#FF6A4D" d="M0 0h84v58L58 84H0z"/><path fill="#F1ECDF" d="M58 58h26L58 84z"/><path fill="none" stroke="#1C1C1E" stroke-width="10" d="M18 40l16 16 30-34"/></svg><span class="ln"><span>We test it.</span></span></li><li><svg viewBox="0 0 84 84"><path fill="#FF6A4D" d="M0 0h84v58L58 84H0z"/><path fill="#F1ECDF" d="M58 58h26L58 84z"/><path fill="none" stroke="#1C1C1E" stroke-width="10" d="M18 40l16 16 30-34"/></svg><span class="ln"><span>We connect payments.</span></span></li><li><svg viewBox="0 0 84 84"><path fill="#FF6A4D" d="M0 0h84v58L58 84H0z"/><path fill="#F1ECDF" d="M58 58h26L58 84z"/><path fill="none" stroke="#1C1C1E" stroke-width="10" d="M18 40l16 16 30-34"/></svg><span class="ln"><span>We fix what breaks.</span></span></li></ul>
+</section>
+<section class="s" id="a1">
+  <h2><span class="ln"><span>Can’t I just</span></span><span class="ln"><span>use AI?</span></span></h2>
+  <div class="ask"><span id="typed2"></span><span class="caret"></span></div>
+  <div class="msg ok"><span>Payment received</span><b>₹4,000</b></div>
+  <div class="msg bad"><span>Customer’s order</span><b>Not found</b></div>
+  <h2 class="who"><span class="ln"><span>Who fixes it?</span></span></h2>
+</section>
+<section class="s" id="s3">
+  <h2>We design<br>and build</h2>
+  <div class="words"><h2 class="ln"><span>websites.</span></h2><h2 class="ln"><span>apps.</span></h2><h2 class="ln"><span>billing.</span></h2></div>
+  <div class="sheet" id="sheet">
+    <div class="face f1"><div class="bar"><i></i><i></i><i></i><b>yourshop.in</b></div><div class="in"><strong>Fresh flowers, every morning.</strong><span class="pill">Order now</span><svg class="flower" viewBox="0 0 200 200"><g id="petals"></g><circle cx="100" cy="100" r="24" fill="#1C1C1E"/></svg></div></div>
+    <div class="face f2"><strong>Good evening</strong><div class="c">Today’s class<b>6:30 pm</b></div><div class="r"><i></i>Book a slot</div><div class="r"><i></i>My progress</div><div class="r"><i></i>Messages</div></div>
+    <div class="face f3"><strong>Bill</strong><div><span>Membership, 3 months</span><span>₹3,000</span></div><div><span>Personal training</span><span>₹1,500</span></div><div><span>Discount</span><span>−₹500</span></div><div class="t"><span>Total</span><span>₹4,000</span></div><span class="stamp">Paid</span></div>
+  </div>
+</section>
+<section class="s" id="s2">
+  <svg viewBox="0 0 654 260"></svg>
+  <h2><span class="ln"><span>Have a page</span></span><span class="ln"><span>worth finding.</span></span></h2>
+</section>
+<section class="s" id="s1">
+  <h2>Someone just<br>looked up your<br>business.</h2>
+  <div class="win"><div class="bar"><i></i><i></i><i></i><div class="url"><span id="typed"></span><span class="caret"></span></div></div><div class="load"></div>
+  <div class="empty"><b>Nothing here.</b><span>So they tried someone else.</span></div></div>
+</section>
+</div>
+<script src="gsap.min.js"></script>
+<script>
+{
+const W=1080,H=1350,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+// logo paths, taken from logo/hap-logo-on-dark.svg
+const LET=['M0 0h56v88h72V0h56v260h-56V132H56v128H0z','M285 0h72L446 260h-62L365.52 206H276.48L258 260H196zM321 75.96L290.86 164H351.14z','M458 0h184v132H514v128H458zM514 44v44h72V44z'];
+for(const m of $$('#s2 svg,.mk'))m.innerHTML=LET.map(d=>`<path class="l" fill="#F1ECDF" fill-rule="evenodd" d="${d}"/>`).join('')+'<path class="fold" fill="#FF6A4D" d="M512 130H642V132L514 260H512z"/>';
+$('#petals').innerHTML=[...Array(8)].map((_,i)=>`<ellipse cx="100" cy="48" rx="21" ry="42" fill="#FF6A4D" transform="rotate(${i*45} 100 100)"/>`).join('');
+
+// 45 degree page peel, the same fold as the P in the logo
+const half=(c,keepBelow)=>{ // clip the page rectangle by x+y=c
+  const r=[[0,0],[W,0],[W,H],[0,H]],o=[],f=p=>(keepBelow?c-p[0]-p[1]:p[0]+p[1]-c);
+  r.forEach((a,i)=>{const b=r[(i+1)%4],u=f(a),v=f(b);if(u>=0)o.push(a);if(u*v<0){const k=u/(u-v);o.push([a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k])}});return o};
+const poly=a=>a.length>2?`polygon(${a.map(p=>p[0].toFixed(1)+'px '+p[1].toFixed(1)+'px').join()})`:'polygon(0 0,0 0,0 0)';
+const tl=gsap.timeline({paused:true});
+const peel=(id,at,col,d=.95)=>{
+  const s=$(id),sh=document.createElement('div'),fl=document.createElement('div'),o={c:W+H};
+  sh.className='shade';fl.className='flap';s.before(sh);s.after(fl);
+  const up=()=>{const c=o.c,on=c<W+H-.5;s.style.visibility=c>1?'visible':'hidden';fl.style.display=sh.style.display=on&&c>1?'block':'none';
+    if(!on){s.style.clipPath='none';return}
+    s.style.clipPath=poly(half(c,true));
+    fl.style.clipPath=poly(half(c,false).map(([x,y])=>[c-y,c-x]));
+    const g=c/(W+H)*100;
+    fl.style.background=`linear-gradient(to bottom right,transparent ${g-26}%,#0003 ${g-5}%,#fff5 ${g-2}%,#0000 ${g}%),${col}`;
+    sh.style.background=`linear-gradient(to bottom right,#0008 ${g-1}%,#0000 ${g+15}%)`};
+  up();tl.to(o,{c:0,duration:d,ease:'power2.inOut',onUpdate:up},at)};
+const rise=(sel,at,o={})=>tl.from(sel,{yPercent:115,duration:.6,ease:'power4.out',stagger:.09,...o},at);
+
+const AI='make my shop a website with billing',ai={n:0};
+// 1. hook
+const T='your business name',ty={n:0};
+tl.to(ty,{n:T.length,duration:1.1,ease:'none',onUpdate(){$('#typed').textContent=T.slice(0,Math.round(ty.n))}},.25)
+  .fromTo('.load',{scaleX:0},{scaleX:1,duration:.4,ease:'power2.in'},1.4).to('.load',{opacity:0,duration:.15},1.8)
+  .from('.empty b',{y:60,opacity:0,duration:.45,ease:'power3.out'},1.85)
+  .from('.empty span',{y:40,opacity:0,duration:.45,ease:'power3.out'},2.35)
+  .to('.caret',{opacity:0,duration:.01,repeat:7,yoyo:true,repeatDelay:.35},1.4);
+peel('#s1',3.7,'#FF6A4D');
+// 2. logo
+tl.from('#s2 .l',{y:340,opacity:0,duration:.6,ease:'back.out(1.3)',stagger:.08},4.05)
+  .from('#s2 .fold',{scale:0,transformOrigin:'0 0',duration:.5,ease:'back.out(2)'},4.6);
+rise('#s2 .ln>span',4.75);
+peel('#s2',6.2,'#F1ECDF');
+// 3. one sheet, three products
+const wd=$$('.words .ln>span');
+gsap.set('#sheet',{xPercent:-50,yPercent:-50,width:920,height:640,borderRadius:26});
+gsap.set('.f2,.f3',{opacity:0});gsap.set(wd.slice(1),{yPercent:115});
+tl.from('#sheet',{y:800,rotation:9,duration:.8,ease:'power3.out'},6.65).from('.flower',{rotation:-140,scale:.3,duration:1.2,ease:'power3.out',transformOrigin:'50% 50%'},6.95);
+rise(wd[0],6.7);
+[[8.3,'.f1','.f2',{width:460,height:780,borderRadius:64,rotation:-4}],[9.8,'.f2','.f3',{width:800,height:740,borderRadius:8,rotation:3}]].forEach(([t,a,b,to],i)=>{
+  tl.to(wd[i],{yPercent:-115,duration:.35,ease:'power3.in'},t).to(wd[i+1],{yPercent:0,duration:.5,ease:'power4.out'},t+.3)
+    .to('#sheet',{...to,duration:.65,ease:'back.out(1.25)'},t+.1).to(a,{opacity:0,duration:.15},t+.1).to(b,{opacity:1,duration:.2},t+.25)});
+tl.from('.stamp',{scale:3,opacity:0,duration:.3,ease:'power3.in'},10.65);gsap.set('.stamp',{rotation:-9});
+peel('#s3',11.55,'#FFD25E');
+// 4-6. work
+const work=(id,t)=>{rise(id+' .ln>span',t+.35);tl.from(id+' p',{y:50,opacity:0,duration:.5,ease:'power3.out'},t+.5)
+  .from(id+' .desk',{y:500,rotation:5,duration:.85,ease:'power3.out'},t+.35).from(id+' .ph',{y:900,duration:.85,ease:'power3.out'},t+.55)
+  .to(id+' .shot',{y:-36,duration:2.2,ease:'none'},t+1.4)};
+// AI question
+rise('#a1 h2:first-child .ln>span',11.95);
+tl.from('#a1 .ask',{y:120,opacity:0,duration:.5,ease:'power3.out'},12.2)
+  .to(ai,{n:AI.length,duration:1.2,ease:'none',onUpdate(){$('#typed2').textContent=AI.slice(0,Math.round(ai.n))}},12.6)
+  .from('#a1 .ok',{y:90,opacity:0,duration:.5,ease:'back.out(1.5)'},14.35)
+  .from('#a1 .bad',{y:90,opacity:0,duration:.5,ease:'back.out(1.5)'},15.4)
+  .to('#a1 .bad',{x:12,duration:.05,yoyo:true,repeat:7},15.9).set('#a1 .bad',{x:0},16.35);
+rise('#a1 .who .ln>span',16.7);
+peel('#a1',18.0,'#FF6A4D');
+// the answer
+rise('#a2 h2 .ln>span',18.45,{stagger:1});
+[20.95,21.9,22.9,24.25].forEach((t,k)=>{const q=`#a2 li:nth-child(${k+1})`;
+  tl.from(q+' .ln>span',{yPercent:115,duration:.45,ease:'power4.out'},t).from(q+' svg',{scale:0,rotation:-60,transformOrigin:'50% 50%',duration:.45,ease:'back.out(2)'},t)});
+peel('#a2',26,'#D9F5A2');
+work('#s4',26.00);peel('#s4',29.20,'#D9F5A2');
+work('#s5',29.20);peel('#s5',32.35,'#FF7A00');
+rise('#s6 .ln>span',32.70);
+tl.from('#s6 p',{y:50,opacity:0,duration:.5,ease:'power3.out'},32.85).from('#s6 .shot',{y:900,duration:.9,ease:'power3.out',stagger:{each:.1,from:'end'}},32.80)
+  .to('#s6 .shot',{y:-30,duration:1.7,ease:'none'},33.95);
+gsap.set('#s6 .shot:nth-of-type(1)',{rotation:-7});gsap.set('#s6 .shot:nth-of-type(2)',{rotation:7});
+peel('#s6',35.55,'#FFD25E');
+// 7. call to action, held long enough to read
+rise('#s7 .ln>span',35.95);
+tl.from('.cta',{x:-1100,duration:.7,ease:'power4.out'},36.45).from('.det',{y:50,opacity:0,duration:.5,ease:'power3.out'},36.80)
+  .from('.mk,.tag',{opacity:0,y:30,duration:.5,ease:'power3.out'},37.05)
+  .fromTo('.plane',{x:-340,y:900,rotation:-8},{x:720,y:70,rotation:-4,duration:1.5,ease:'power2.out'},36.55)
+  .to('.plane',{y:92,duration:1.2,ease:'sine.inOut',yoyo:true,repeat:1},38.05)
+  .to('.cta',{scale:1.04,duration:.3,ease:'sine.inOut',yoyo:true,repeat:3,transformOrigin:'0 50%'},38.05)
+  .to({}, {duration:.01},40.44);
+
+window.seek=t=>tl.time(t);window.DUR=40.45;
+if(!location.hash.includes('render')){
+  const fit=()=>{const k=Math.min(innerWidth/W,innerHeight/H);$('#ad').style.transform=`translate(${(innerWidth-W*k)/2}px,${(innerHeight-H*k)/2}px) scale(${k})`};
+  fit();addEventListener('resize',fit);tl.repeat(-1).repeatDelay(1);document.fonts.ready.then(()=>tl.play(0));
+}
+}
+</script></body></html>

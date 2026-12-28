@@ -191,7 +191,7 @@ document.addEventListener('click', e => {
   const b = e.target.closest('.btn'); if (!b || b.type === 'submit') return;
   const r = b.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2, 14);
 });
-$('#brief').addEventListener('submit', () => { if (idea.value.trim()) { const r = $('#send').getBoundingClientRect(); burst(r.left + r.width / 2, r.top, 60); } });
+$('#brief').addEventListener('sent', () => { const r = $('#send').getBoundingClientRect(); burst(r.left + r.width / 2, r.top, 60); });
 
 /* ---------- the pit: real falling, colliding paper ---------- */
 let shake = () => {};

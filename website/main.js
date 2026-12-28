@@ -1,6 +1,6 @@
 /* ------------------------------------------------------------------
-   HAP contact details. The form opens WhatsApp, or email if whatsapp is ''.
-   The visible links are in index.html, in the contact section.
+   HAP contact details. The form posts to api/enquiry.js, which emails HAP.
+   These are used for the WhatsApp button and if sending fails.
    whatsapp: country code + number, digits only. Example: '91XXXXXXXXXX'
 ------------------------------------------------------------------- */
 const CONTACT = { whatsapp: '919345298433', email: 'virajrbnv1@gmail.com' };
@@ -249,19 +249,34 @@ else Promise.race([document.fonts.load('800 semi-expanded 60px Archivo').then(()
 
 /* ---------- contact ---------- */
 const form = $('#brief'), note = $('#note'), send = $('#send'), plane = $('#plane');
-const live = CONTACT.whatsapp || CONTACT.email;
-send.textContent = CONTACT.whatsapp ? 'Send on WhatsApp' : live ? 'Send by email' : 'Copy my brief';
+const field = n => form.elements[n].value.trim();
+const stop = (n, words) => { note.textContent = words; form.elements[n].focus(); };
+const reachable = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) || (/^[+\d\s().-]+$/.test(v) && v.replace(/\D/g, '').length >= 8);
+$('#viaWa').addEventListener('click', () => {
+  if (!field('idea')) return stop('idea', 'Tell us a little about your idea first.');
+  const who = field('who'), msg = `Hi HAP${who ? `, I’m ${who}` : ''}. I need ${field('kind')}.\n\n${field('idea')}`;
+  open(`https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+  note.textContent = 'Opening WhatsApp. Press send there to reach us.';
+});
 form.addEventListener('submit', async e => {
   e.preventDefault();
-  const d = new FormData(form), who = d.get('who').trim(), idea = d.get('idea').trim();
-  if (!idea) { note.textContent = 'Tell us a little about your idea first.'; $('#idea').focus(); return; }
-  const msg = `Hi HAP${who ? `, I’m ${who}` : ''}. I need ${d.get('kind')}.\n\n${idea}`;
-  if (CONTACT.whatsapp) { open(`https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener'); note.textContent = 'Opening WhatsApp. Press send there to reach us.'; }
-  else if (CONTACT.email) { location.href = `mailto:${CONTACT.email}?subject=${encodeURIComponent('New project for HAP')}&body=${encodeURIComponent(msg)}`; note.textContent = 'Opening your email app.'; }
-  else {
-    try { await navigator.clipboard.writeText(msg); note.textContent = 'Copied. Paste it into a message to anyone on the HAP team.'; }
-    catch { note.textContent = 'Your browser blocked copying. Please select and copy your text by hand.'; return; }
+  if (send.disabled) return;
+  if (!reachable(field('reach'))) return stop('reach', 'Add a phone number or email so we can reply.');
+  if (!field('idea')) return stop('idea', 'Tell us a little about your idea first.');
+  send.disabled = true; note.textContent = 'Sending…';
+  let ok = false, status = 0;
+  try {
+    const r = await fetch('/api/enquiry', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.fromEntries(new FormData(form))) });
+    ok = r.ok; status = r.status;
+  } catch {}
+  send.disabled = false;
+  if (!ok) {
+    note.textContent = status === 429 ? 'That’s a lot of messages. Please wait a few minutes, or use WhatsApp.' : `That didn’t send. Please use WhatsApp instead, or email ${CONTACT.email}.`;
+    return;
   }
+  note.textContent = 'Sent. We’ll get back to you soon.';
+  form.reset();
+  form.dispatchEvent(new Event('sent'));
   if (calm) return;
   const box = $('#contact').getBoundingClientRect(), b = send.getBoundingClientRect(), x = b.left, y = b.top - box.top - 30;
   plane.animate([

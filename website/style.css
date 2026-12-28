@@ -244,3 +244,13 @@ html:not(.js) .cover,.calm .cover{order:-1}
 .calm .nav,html:not(.js) .nav{position:absolute}
 .direct{display:grid;justify-items:start;gap:4px;margin-top:clamp(24px,4vh,44px);font-size:clamp(18px,1.6vw,24px);font-weight:600}.direct a{padding:8px 0;text-underline-offset:6px;text-decoration-thickness:2px;text-decoration-color:var(--cor)}
 .skip:not(:focus){opacity:0}
+
+/* enquiry form extras and the privacy page */
+.trap{position:absolute;left:-9999px}
+.sendrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px}
+button.link{background:none;border:0;color:inherit;font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px;cursor:pointer}
+#send:disabled{opacity:.6;cursor:wait}
+.fineprint{font-size:15px}
+.legal{max-width:720px;margin:0 auto;padding:40px 20px 100px}
+.legal h1{font-size:clamp(42px,7vw,76px);margin:32px 0 12px}
+.legal h2{font-size:26px;margin:40px 0 10px}

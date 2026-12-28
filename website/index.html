@@ -14,6 +14,7 @@
 <link rel="preload" href="assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script>document.documentElement.classList.add('js')</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
 <a class="skip" href="#services">Skip to content</a>
@@ -267,10 +268,13 @@
         <label><input type="radio" name="kind" value="a business system"><span>Business system</span></label>
         <label><input type="radio" name="kind" value="something new"><span>Something else</span></label>
       </fieldset>
-      <label class="f" for="who">Your name<input id="who" name="who" autocomplete="name"></label>
-      <label class="f" for="idea">Your idea<textarea id="idea" name="idea" rows="3"></textarea></label>
-      <button class="btn" type="submit" id="send">Send it to HAP</button>
+      <label class="f" for="who">Your name<input id="who" name="who" autocomplete="name" maxlength="100"></label>
+      <label class="f" for="reach">Phone or email<input id="reach" name="reach" autocomplete="on" required maxlength="200" aria-describedby="note"></label>
+      <label class="f" for="idea">Your idea<textarea id="idea" name="idea" rows="3" required maxlength="5000" aria-describedby="note"></textarea></label>
+      <div class="trap" aria-hidden="true"><label>Leave this empty<input name="hap_ref" tabindex="-1" autocomplete="off"></label></div>
+      <div class="sendrow"><button class="btn" type="submit" id="send">Send it to HAP</button><button class="link" type="button" id="viaWa">Send on WhatsApp instead</button></div>
       <p class="note" id="note" role="status"></p>
+      <p class="fineprint">We use your details only to reply to you. <a href="/privacy">Privacy</a></p>
     </form>
   </div>
   <svg class="plane" id="plane" viewBox="0 0 200 120" aria-hidden="true"><path fill="#F1ECDF" d="M0 48 200 0 78 78z"/><path fill="#c9c2b0" d="M78 78 200 0 84 116z"/><path fill="#FF6A4D" d="M78 78 200 0 116 96z"/></svg>
@@ -279,7 +283,7 @@
 
 <footer id="foot" data-nav="cream">
   <svg class="mark huge" viewBox="0 0 654 260" role="img" aria-label="HAP"></svg>
-  <div class="fine"><p>Have A Page</p><nav aria-label="Footer"><a href="#services">Services</a><a href="#work">Work</a><a href="#team">Team</a><a href="#contact">Contact</a></nav><p>© <span id="yr">2026</span> HAP</p></div>
+  <div class="fine"><p>Have A Page</p><nav aria-label="Footer"><a href="#services">Services</a><a href="#work">Work</a><a href="#team">Team</a><a href="#contact">Contact</a><a href="/privacy">Privacy</a></nav><p>© <span id="yr">2026</span> HAP</p></div>
 </footer>
 <script src="main.js"></script>
 <script src="play.js"></script>
