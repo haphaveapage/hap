@@ -2,10 +2,8 @@
    Vercel environment variables:
      RESEND_API_KEY  required
      ENQUIRY_FROM    optional, once a domain is verified in Resend. Example: 'HAP <hello@yourdomain.com>'
-   Without a verified domain, Resend only delivers to the address that owns the Resend account,
-   so AI project and partnership enquiries are copied to BUSINESS only when ENQUIRY_FROM is set. */
-const TO = 'virajrbnv1@gmail.com';
-const BUSINESS = 'hap@haveapage.com';
+   Without a verified domain, Resend only delivers to the address that owns the Resend account. */
+const TO = 'hap@haveapage.com';
 const KINDS = ['a website', 'an app', 'a business system', 'something new'];
 const LIMIT = 5, WINDOW = 10 * 60 * 1000;
 
@@ -61,7 +59,7 @@ function readBusiness(form, body) {
     if (v ? (f.ok && !f.ok(v)) || (f.options && !f.options.includes(v)) : !f.optional) return { error: f.name };
   }
   return {
-    to: process.env.ENQUIRY_FROM ? [BUSINESS, TO] : [TO],
+    to: [TO],
     subject: form.subject(b),
     text: form.fields.map(f => (f.long ? `\n${f.label}:\n${b[f.name]}` : `${f.label}: ${b[f.name] || 'not given'}`)).join('\n'),
     reply_to: b.email
