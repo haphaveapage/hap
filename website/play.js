@@ -254,7 +254,7 @@ function openPit() {
 }
 new IntersectionObserver((e, o) => {
   if (!e[0].isIntersecting) return; o.disconnect();
-  const s = document.createElement('script'); s.src = 'assets/matter.min.js'; s.onload = openPit; document.head.append(s);
+  const s = document.createElement('script'); s.src = '/assets/matter.min.js'; s.onload = openPit; document.head.append(s);
 }, { rootMargin: '1500px 0px' }).observe(pit);
 
 /* ---------- footer: H, A and P stand up like rubber; pull, poke or tap them ---------- */
