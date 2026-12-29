@@ -80,7 +80,8 @@
           { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Web Application Development" } },
           { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Mobile Application Development" } },
           { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Custom Software & Business Systems" } },
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "AI-Powered Software Solutions" } }
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "AI-Powered Software Solutions" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "AI Data & LLM Evaluation Services", "url": "https://haveapage.com/ai-data-services" } }
         ]
       }
     },
@@ -142,12 +143,17 @@
   <a class="brand" href="#top" aria-label="HAP, back to top">
     <svg class="mark" viewBox="0 0 654 260" aria-hidden="true"></svg>
   </a>
-  <nav aria-label="Main">
+  <nav aria-label="Main" id="links">
+    <a href="#top">Home</a>
+    <a href="#team">About</a>
     <a href="#services">Services</a>
     <a href="#work">Work</a>
-    <a href="#team">Team</a>
+    <a href="/ai-data-services">AI Data Services</a>
+    <a href="/data-partnerships">Data Partnerships</a>
+    <a href="#contact">Contact</a>
   </nav>
   <a class="btn" href="#contact">Start a project</a>
+  <button class="menu" id="menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="links"><i></i><i></i></button>
 </header>
 
 <main id="top">
@@ -353,6 +359,20 @@
   </div>
 </section>
 
+<!-- AI data services: links to the two business pages -->
+<section class="aidata" id="ai-data" data-nav="ink" aria-labelledby="aiDataTitle">
+  <div class="in">
+    <div>
+      <h2 id="aiDataTitle">Human Intelligence. Better AI.</h2>
+      <p class="lead">We’re also building human-led data and evaluation services for the companies that make AI.</p>
+    </div>
+    <ul>
+      <li><a href="/ai-data-services"><h3>AI Data Services</h3><p>LLM response evaluation, human feedback, data annotation, AI agent testing and quality checks.</p></a></li>
+      <li><a href="/data-partnerships"><h3>Data Partnerships</h3><p>Open to pilot projects, vendor and subcontracting work, and long-term collaboration.</p></a></li>
+    </ul>
+  </div>
+</section>
+
 <!-- 7. The pit: falling paper, see play.js -->
 <section class="pit" id="pit" data-nav="ink" aria-labelledby="pitTitle">
   <div class="pithead"><h2 id="pitTitle">What’s your page for?</h2><p>Pick one to start your brief.<span class="hint"> Or just throw them around.</span></p></div>
@@ -402,8 +422,9 @@
 
 <footer id="foot" data-nav="cream">
   <svg class="mark huge" viewBox="0 0 654 260" role="img" aria-label="HAP"></svg>
-  <div class="fine"><p>Have A Page · Tiruchirappalli, Tamil Nadu, India</p><nav aria-label="Footer"><a href="#services">Services</a><a href="#work">Work</a><a href="#team">Team</a><a href="#contact">Contact</a><a href="https://www.instagram.com/have_a_page_/" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/company/hap-have-a-page/" target="_blank" rel="noopener">LinkedIn</a><a href="/privacy">Privacy</a></nav><p>© <span id="yr">2026</span> HAP</p></div>
+  <div class="fine"><p>Have A Page · Tiruchirappalli, Tamil Nadu, India</p><nav aria-label="Footer"><a href="#services">Services</a><a href="#work">Work</a><a href="#team">Team</a><a href="/ai-data-services">AI Data Services</a><a href="/data-partnerships">Data Partnerships</a><a href="#contact">Contact</a><a href="https://www.instagram.com/have_a_page_/" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/company/hap-have-a-page/" target="_blank" rel="noopener">LinkedIn</a><a href="/privacy">Privacy</a></nav><p>© <span id="yr">2026</span> HAP</p></div>
 </footer>
+<script defer src="nav.js"></script>
 <script defer src="main.js"></script>
 <script defer src="play.js"></script>
 </body>
