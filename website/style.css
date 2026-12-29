@@ -281,3 +281,11 @@ button.link{background:none;border:0;color:inherit;font:inherit;font-weight:700;
 .aidata h3{font-size:clamp(23px,2.3vw,36px);text-decoration:underline;text-decoration-color:var(--cor);text-decoration-thickness:3px;text-underline-offset:7px}
 .aidata li p{margin-top:12px;max-width:44ch}.aidata li a:hover h3{text-decoration-color:var(--ink)}
 @media(max-width:860px){.aidata .in{grid-template-columns:minmax(0,1fr);gap:36px}}
+
+/* moving between pages: the old page peels away from its corner */
+@media(prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  ::view-transition-old(root){z-index:1;mix-blend-mode:normal;animation:peel .75s cubic-bezier(.7,0,.25,1) both}
+  ::view-transition-new(root){mix-blend-mode:normal;animation:none}
+  @keyframes peel{from{clip-path:polygon(0 0,230% 0,0 230%)}to{clip-path:polygon(0 0,0 0,0 0)}}
+}

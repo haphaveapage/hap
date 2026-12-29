@@ -14,11 +14,23 @@ const onScroll = () => {
 addEventListener('scroll', onScroll, { passive: true }); onScroll();
 $('#yr').textContent = new Date().getFullYear();
 
-/* ---------- the workflow line draws itself once ---------- */
-const flow = $('.flow');
-if (flow) {
-  flow.classList.add('wait');
-  new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { flow.classList.remove('wait'); o.disconnect(); } }, { threshold: .25 }).observe(flow);
+/* ---------- headings rise word by word, cards are dealt in, cards lean towards the cursor ---------- */
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const ease = 'cubic-bezier(.2,.8,.2,1)';
+  const once = (els, play, threshold) => { const io = new IntersectionObserver(all => all.filter(e => e.isIntersecting).forEach((e, i) => { io.unobserve(e.target); play(e.target, i); }), { threshold }); els.forEach(el => io.observe(el)); };
+  const heads = $$('.band h2, .choose h2, .contact h2, .top h1');
+  heads.forEach(h => {
+    const parts = h.textContent.trim().split(/\s+/); h.textContent = '';
+    parts.forEach((t, i) => { const w = document.createElement('span'), s = document.createElement('span'); w.className = 'w'; s.textContent = t; w.append(s); h.append(i ? ' ' : '', w); });
+  });
+  once(heads, h => $$('.w>span', h).forEach((s, i) => s.animate([{ transform: 'translateY(110%) rotate(8deg)' }, { transform: 'none' }], { duration: 900, delay: i * 70, easing: ease, fill: 'backwards' })), .2);
+  once($$('.cards>li, .models>li, .handover>.leaf, .sample, .door'), (el, i) => el.animate([{ opacity: 0, transform: `perspective(900px) translateY(120px) rotateX(-38deg) rotate(${i % 2 ? 5 : -5}deg)` }, { opacity: 1, transform: 'perspective(900px)' }], { duration: 1000, delay: i * 90, easing: ease, fill: 'backwards' }), .05);
+  once($$('.kindsof li, .principles li, .plain li'), (el, i) => el.animate([{ clipPath: 'inset(0 100% 0 0)', transform: 'translateX(-40px)' }, { clipPath: 'inset(0 0 0 0)', transform: 'none' }], { duration: 900, delay: i * 70, easing: ease, fill: 'backwards' }), 0);
+  if (matchMedia('(hover:hover)').matches) $$('.cards>li, .models>li, .sample').forEach(el => {
+    el.classList.add('tilt');
+    el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect(); el.style.setProperty('--ry', ((e.clientX - r.left) / r.width - .5) * 9 + 'deg'); el.style.setProperty('--rx', (.5 - (e.clientY - r.top) / r.height) * 7 + 'deg'); });
+    el.addEventListener('pointerleave', () => { el.style.setProperty('--rx', '0deg'); el.style.setProperty('--ry', '0deg'); });
+  });
 }
 
 /* ---------- sample comparison ---------- */
