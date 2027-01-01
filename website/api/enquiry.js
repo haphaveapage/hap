@@ -3,10 +3,10 @@
      RESEND_API_KEY  required
      ENQUIRY_FROM    optional, once a domain is verified in Resend. Example: 'HAP <hello@yourdomain.com>'
    Without a verified domain, Resend only delivers to the address that owns the Resend account,
-   so enquiries go to BUSINESS as well as TO only when ENQUIRY_FROM is set. */
+   so enquiries go to BUSINESS alone until ENQUIRY_FROM is set, then to TO as well. */
 const TO = 'virajrbnv1@gmail.com';
 const BUSINESS = 'hap@haveapage.com';
-const recipients = () => (process.env.ENQUIRY_FROM ? [BUSINESS, TO] : [TO]);
+const recipients = () => (process.env.ENQUIRY_FROM ? [BUSINESS, TO] : [BUSINESS]);
 const KINDS = ['a website', 'an app', 'a business system', 'something new'];
 const LIMIT = 5, WINDOW = 10 * 60 * 1000;
 

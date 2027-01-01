@@ -3,7 +3,7 @@
    These are used for the WhatsApp button and if sending fails.
    whatsapp: country code + number, digits only. Example: '91XXXXXXXXXX'
 ------------------------------------------------------------------- */
-const CONTACT = { whatsapp: '919345298433', email: 'virajrbnv1@gmail.com' };
+const CONTACT = { whatsapp: '919345298433', email: 'hap@haveapage.com' };
 
 {
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
